@@ -22,7 +22,18 @@ export default function ClubsListScreen() {
 
   return (
     <View style={styles.container}>
-      <Stack.Screen options={{ title: "Où danser cette nuit ?" }} />
+      <Stack.Screen
+        options={{
+          title: "Où danser cette nuit ?",
+          headerRight: () => (
+            <Link href="/import" asChild>
+              <Pressable hitSlop={8}>
+                <Text style={styles.headerLink}>Importer</Text>
+              </Pressable>
+            </Link>
+          ),
+        }}
+      />
       {permission === "denied" ? (
         <Text style={styles.notice}>
           Position non disponible : activez la localisation pour trier par distance.
@@ -106,5 +117,10 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "700",
     marginTop: -2,
+  },
+  headerLink: {
+    color: colors.accent,
+    fontSize: 15,
+    fontWeight: "700",
   },
 });

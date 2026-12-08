@@ -12,6 +12,7 @@ import {
 
 import { parseCsv } from "@/lib/csv";
 import { useClubs } from "@/lib/clubs";
+import { strasbourgSeed } from "@/data/strasbourg";
 import { colors, radius, spacing } from "@/lib/theme";
 
 const EXAMPLE = `nom;adresse;latitude;longitude;horaires;prix_entree;prix_biere;restrictions;telephone;site_web;notes
@@ -50,6 +51,18 @@ export default function ImportScreen() {
     );
   };
 
+  const handleSeed = async () => {
+    setBusy(true);
+    for (const club of strasbourgSeed) {
+      await addClub(club);
+    }
+    setBusy(false);
+    setText("");
+    setResult(
+      `${strasbourgSeed.length} discothèques du lot « Strasbourg v1 » ajoutées. Astuce : un lieu déjà présent serait en double — supprime le doublon depuis sa fiche.`,
+    );
+  };
+
   return (
     <KeyboardAvoidingView
       style={styles.container}
@@ -85,6 +98,16 @@ export default function ImportScreen() {
         >
           <Text style={styles.buttonText}>
             {busy ? "Import en cours…" : "Importer"}
+          </Text>
+        </Pressable>
+        <Text style={styles.orLabel}>ou, sans rien copier :</Text>
+        <Pressable
+          style={[styles.secondaryButton, busy && styles.buttonDisabled]}
+          disabled={busy}
+          onPress={() => void handleSeed()}
+        >
+          <Text style={styles.secondaryButtonText}>
+            Charger le lot « Strasbourg v1 » ({strasbourgSeed.length} lieux)
           </Text>
         </Pressable>
         {result ? <Text style={styles.result}>{result}</Text> : null}
@@ -151,6 +174,24 @@ const styles = StyleSheet.create({
     borderRadius: radius.m,
     paddingVertical: 15,
     alignItems: "center",
+  },
+  orLabel: {
+    color: colors.textDim,
+    fontSize: 13,
+    textAlign: "center",
+  },
+  secondaryButton: {
+    backgroundColor: colors.chip,
+    borderRadius: radius.m,
+    paddingVertical: 15,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: colors.accent,
+  },
+  secondaryButtonText: {
+    color: colors.accent,
+    fontWeight: "700",
+    fontSize: 15,
   },
   buttonDisabled: {
     opacity: 0.5,

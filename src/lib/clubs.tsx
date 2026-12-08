@@ -9,6 +9,7 @@ type ClubsContextValue = {
   addClub: (club: Omit<Club, "id" | "updatedAt">) => Promise<Club>;
   updateClub: (id: string, club: Omit<Club, "id" | "updatedAt">) => Promise<void>;
   deleteClub: (id: string) => Promise<void>;
+  clearClubs: () => Promise<void>;
 };
 
 const ClubsContext = createContext<ClubsContextValue | null>(null);
@@ -59,9 +60,13 @@ export function ClubsProvider({ children }: { children: React.ReactNode }) {
     [clubs, persist],
   );
 
+  const clearClubs = useCallback(async () => {
+    await persist([]);
+  }, [persist]);
+
   const value = useMemo(
-    () => ({ clubs, loading, addClub, updateClub, deleteClub }),
-    [clubs, loading, addClub, updateClub, deleteClub],
+    () => ({ clubs, loading, addClub, updateClub, deleteClub, clearClubs }),
+    [clubs, loading, addClub, updateClub, deleteClub, clearClubs],
   );
 
   return <ClubsContext.Provider value={value}>{children}</ClubsContext.Provider>;

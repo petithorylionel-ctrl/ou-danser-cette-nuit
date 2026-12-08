@@ -11,6 +11,7 @@ import {
 } from "react-native";
 
 import { parseCsv } from "@/lib/csv";
+import { confirmAction } from "@/lib/confirm";
 import { useClubs } from "@/lib/clubs";
 import { strasbourgSeed } from "@/data/strasbourg";
 import { colors, radius, spacing } from "@/lib/theme";
@@ -22,7 +23,7 @@ export default function ImportScreen() {
   const [text, setText] = useState("");
   const [result, setResult] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const { addClub } = useClubs();
+  const { addClub, clearClubs, clubs } = useClubs();
   const router = useRouter();
 
   const handleImport = async () => {
@@ -52,14 +53,36 @@ export default function ImportScreen() {
   };
 
   const handleSeed = async () => {
+    const normalize = (value: string) => value.trim().toLocaleLowerCase();
+    const existing = new Set(clubs.map((club) => normalize(club.name)));
+    const fresh = strasbourgSeed.filter((club) => !existing.has(normalize(club.name)));
+
+    if (fresh.length === 0) {
+      setResult(
+        "Tous les lieux de ce lot sont déjà dans ta liste : rien n'a été ajouté.",
+      );
+      return;
+    }
+
     setBusy(true);
-    for (const club of strasbourgSeed) {
+    for (const club of fresh) {
       await addClub(club);
     }
     setBusy(false);
     setText("");
+    const skipped = strasbourgSeed.length - fresh.length;
     setResult(
-      `${strasbourgSeed.length} discothèques du lot « Strasbourg v1 » ajoutées. Astuce : un lieu déjà présent serait en double — supprime le doublon depuis sa fiche.`,
+      `${fresh.length} discothèque(s) du lot « Strasbourg v1 » ajoutée(s)` +
+        (skipped > 0 ? ` · ${skipped} déjà présente(s), ignorée(s)` : ""),
+    );
+  };
+
+  const handleClear = () => {
+    confirmAction(
+      "Tout effacer",
+      `Supprimer les ${clubs.length} lieux de la liste ? Cette action est définitive.`,
+      "Tout supprimer",
+      () => void clearClubs().then(() => setResult("Liste vidée.")),
     );
   };
 
@@ -110,6 +133,17 @@ export default function ImportScreen() {
             Charger le lot « Strasbourg v1 » ({strasbourgSeed.length} lieux)
           </Text>
         </Pressable>
+        {clubs.length > 0 ? (
+          <Pressable
+            style={[styles.dangerButton, busy && styles.buttonDisabled]}
+            disabled={busy}
+            onPress={handleClear}
+          >
+            <Text style={styles.dangerButtonText}>
+              Vider toute la liste ({clubs.length} lieux)
+            </Text>
+          </Pressable>
+        ) : null}
         {result ? <Text style={styles.result}>{result}</Text> : null}
         <Pressable onPress={() => router.back()}>
           <Text style={styles.backLink}>← Retour à la liste</Text>
@@ -195,6 +229,19 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: {
     opacity: 0.5,
+  },
+  dangerButton: {
+    backgroundColor: "transparent",
+    borderRadius: radius.m,
+    paddingVertical: 15,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  dangerButtonText: {
+    color: colors.textDim,
+    fontWeight: "600",
+    fontSize: 15,
   },
   buttonText: {
     color: "#ffffff",

@@ -1,6 +1,5 @@
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
 import {
-  Alert,
   Linking,
   Pressable,
   ScrollView,
@@ -10,6 +9,7 @@ import {
 } from "react-native";
 
 import { ClubMap } from "@/components/ClubMap";
+import { confirmAction } from "@/lib/confirm";
 import { useClubs } from "@/lib/clubs";
 import { distanceKm, formatDistance, mapsUrl, useUserLocation } from "@/lib/geo";
 import { colors, radius, spacing } from "@/lib/theme";
@@ -39,16 +39,12 @@ export default function ClubDetailScreen() {
       : null;
 
   const handleDelete = () => {
-    Alert.alert("Supprimer", `Supprimer « ${club.name} » ?`, [
-      { text: "Annuler", style: "cancel" },
-      {
-        text: "Supprimer",
-        style: "destructive",
-        onPress: () => {
-          void deleteClub(club.id).then(() => router.back());
-        },
-      },
-    ]);
+    confirmAction(
+      "Supprimer",
+      `Supprimer « ${club.name} » ?`,
+      "Supprimer",
+      () => void deleteClub(club.id).then(() => router.back()),
+    );
   };
 
   return (

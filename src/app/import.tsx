@@ -13,7 +13,7 @@ import {
 import { parseCsv } from "@/lib/csv";
 import { confirmAction } from "@/lib/confirm";
 import { useClubs } from "@/lib/clubs";
-import { strasbourgSeed } from "@/data/strasbourg";
+import { strasbourgSeed, strasbourgSeedV2, type SeedClub } from "@/data/strasbourg";
 import { colors, radius, spacing } from "@/lib/theme";
 
 const EXAMPLE = `nom;adresse;latitude;longitude;horaires;prix_entree;prix_biere;restrictions;telephone;site_web;notes
@@ -52,29 +52,32 @@ export default function ImportScreen() {
     );
   };
 
-  const handleSeed = async () => {
-    const normalize = (value: string) => value.trim().toLocaleLowerCase();
-    const existing = new Set(clubs.map((club) => normalize(club.name)));
-    const fresh = strasbourgSeed.filter((club) => !existing.has(normalize(club.name)));
+  const handleSeed = (seed: SeedClub[], label: string) => {
+    const run = async () => {
+      const normalize = (value: string) => value.trim().toLocaleLowerCase();
+      const existing = new Set(clubs.map((club) => normalize(club.name)));
+      const fresh = seed.filter((club) => !existing.has(normalize(club.name)));
 
-    if (fresh.length === 0) {
+      if (fresh.length === 0) {
+        setResult(
+          "Tous les lieux de ce lot sont déjà dans ta liste : rien n'a été ajouté.",
+        );
+        return;
+      }
+
+      setBusy(true);
+      for (const club of fresh) {
+        await addClub(club);
+      }
+      setBusy(false);
+      setText("");
+      const skipped = seed.length - fresh.length;
       setResult(
-        "Tous les lieux de ce lot sont déjà dans ta liste : rien n'a été ajouté.",
+        `${fresh.length} discothèque(s) du lot « ${label} » ajoutée(s)` +
+          (skipped > 0 ? ` · ${skipped} déjà présente(s), ignorée(s)` : ""),
       );
-      return;
-    }
-
-    setBusy(true);
-    for (const club of fresh) {
-      await addClub(club);
-    }
-    setBusy(false);
-    setText("");
-    const skipped = strasbourgSeed.length - fresh.length;
-    setResult(
-      `${fresh.length} discothèque(s) du lot « Strasbourg v1 » ajoutée(s)` +
-        (skipped > 0 ? ` · ${skipped} déjà présente(s), ignorée(s)` : ""),
-    );
+    };
+    void run();
   };
 
   const handleClear = () => {
@@ -127,10 +130,19 @@ export default function ImportScreen() {
         <Pressable
           style={[styles.secondaryButton, busy && styles.buttonDisabled]}
           disabled={busy}
-          onPress={() => void handleSeed()}
+          onPress={() => handleSeed(strasbourgSeed, "Strasbourg v1")}
         >
           <Text style={styles.secondaryButtonText}>
             Charger le lot « Strasbourg v1 » ({strasbourgSeed.length} lieux)
+          </Text>
+        </Pressable>
+        <Pressable
+          style={[styles.secondaryButton, busy && styles.buttonDisabled]}
+          disabled={busy}
+          onPress={() => handleSeed(strasbourgSeedV2, "Strasbourg v2")}
+        >
+          <Text style={styles.secondaryButtonText}>
+            Charger le lot « Strasbourg v2 » ({strasbourgSeedV2.length} lieux)
           </Text>
         </Pressable>
         {clubs.length > 0 ? (

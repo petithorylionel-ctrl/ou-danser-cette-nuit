@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { loadClubs, saveClubs } from "@/lib/storage";
 import type { Club } from "@/types";
@@ -20,15 +20,18 @@ const createId = () =>
 export function ClubsProvider({ children }: { children: React.ReactNode }) {
   const [clubs, setClubs] = useState<Club[]>([]);
   const [loading, setLoading] = useState(true);
+  const clubsRef = useRef<Club[]>([]);
 
   useEffect(() => {
     loadClubs().then((loaded) => {
+      clubsRef.current = loaded;
       setClubs(loaded);
       setLoading(false);
     });
   }, []);
 
   const persist = useCallback((next: Club[]) => {
+    clubsRef.current = next;
     setClubs(next);
     return saveClubs(next);
   }, []);
@@ -36,28 +39,28 @@ export function ClubsProvider({ children }: { children: React.ReactNode }) {
   const addClub = useCallback(
     async (club: Omit<Club, "id" | "updatedAt">) => {
       const created: Club = { ...club, id: createId(), updatedAt: Date.now() };
-      await persist([...clubs, created]);
+      await persist([...clubsRef.current, created]);
       return created;
     },
-    [clubs, persist],
+    [persist],
   );
 
   const updateClub = useCallback(
     async (id: string, club: Omit<Club, "id" | "updatedAt">) => {
       await persist(
-        clubs.map((existing) =>
+        clubsRef.current.map((existing) =>
           existing.id === id ? { ...existing, ...club, updatedAt: Date.now() } : existing,
         ),
       );
     },
-    [clubs, persist],
+    [persist],
   );
 
   const deleteClub = useCallback(
     async (id: string) => {
-      await persist(clubs.filter((existing) => existing.id !== id));
+      await persist(clubsRef.current.filter((existing) => existing.id !== id));
     },
-    [clubs, persist],
+    [persist],
   );
 
   const clearClubs = useCallback(async () => {

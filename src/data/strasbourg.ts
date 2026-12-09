@@ -234,3 +234,39 @@ export const strasbourgSeedV3: SeedClub[] = [
       "Bar-restaurant-salle de concerts bilingue français-allemand, à deux pas du tram D : jazz, rock, reggae, punk, électro, karaoké et soirées jeux (programmation de l'association A l'EST chaque mois)",
   },
 ];
+
+export const strasbourgSeedV4: SeedClub[] = [
+  {
+    name: "La Réserve 1862",
+    address: "25 rue des Tonneliers, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours: "Mer-Sam 23h30-6h",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [
+      "Public visé 18-25 ans : sélection à l'entrée selon l'âge (avis personnel)",
+    ],
+    phone: "06 48 42 71 13",
+    website: "",
+    notes:
+      "Club proche de la place Gutenberg, trois espaces rénovés, vodka-Red Bull 10€. Fermeture administrative signalée (nuisances, ordre public) : à vérifier. Avis personnel : je n'y entre plus pour les mêmes raisons qu'à la Salamandre — ségrégation anti-vieux à la porte ; visiblement on préfère les jeunes ivres morts, voire sous stimulants, aux adultes",
+  },
+  {
+    name: "Le Next Club",
+    address: "Place des Moulins, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours: "Ven-Sam 23h30-5h · jeudis Student Party ponctuels dès 23h",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [
+      "18+ : pièce d'identité obligatoire",
+      "Tenue soignée exigée : jogging, sweats à capuche et chaussures de sport refusés",
+    ],
+    phone: "06 01 04 02 42",
+    website: "https://nextclub.fr",
+    notes:
+      "Institution de la Petite France depuis 1972, Place des Moulins. Entrée 12-20€ selon soirée ; étudiants et filles 5€ avec une conso (avant 1h le vendredi, avant minuit le samedi). Bouteilles dès 70€, tables VIP sur réservation",
+  },
+];

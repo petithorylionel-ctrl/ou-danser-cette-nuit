@@ -13,7 +13,18 @@ import {
 import { parseCsv } from "@/lib/csv";
 import { confirmAction } from "@/lib/confirm";
 import { useClubs } from "@/lib/clubs";
-import { strasbourgSeed, strasbourgSeedV2, type SeedClub } from "@/data/strasbourg";
+import {
+  strasbourgSeed,
+  strasbourgSeedV2,
+  strasbourgSeedV3,
+  type SeedClub,
+} from "@/data/strasbourg";
+
+const SEED_LOTS: { label: string; seed: SeedClub[] }[] = [
+  { label: "Strasbourg v1", seed: strasbourgSeed },
+  { label: "Strasbourg v2", seed: strasbourgSeedV2 },
+  { label: "Strasbourg v3", seed: strasbourgSeedV3 },
+];
 import { colors, radius, spacing } from "@/lib/theme";
 
 const EXAMPLE = `nom;adresse;latitude;longitude;horaires;prix_entree;prix_biere;restrictions;telephone;site_web;notes
@@ -127,24 +138,18 @@ export default function ImportScreen() {
           </Text>
         </Pressable>
         <Text style={styles.orLabel}>ou, sans rien copier :</Text>
-        <Pressable
-          style={[styles.secondaryButton, busy && styles.buttonDisabled]}
-          disabled={busy}
-          onPress={() => handleSeed(strasbourgSeed, "Strasbourg v1")}
-        >
-          <Text style={styles.secondaryButtonText}>
-            Charger le lot « Strasbourg v1 » ({strasbourgSeed.length} lieux)
-          </Text>
-        </Pressable>
-        <Pressable
-          style={[styles.secondaryButton, busy && styles.buttonDisabled]}
-          disabled={busy}
-          onPress={() => handleSeed(strasbourgSeedV2, "Strasbourg v2")}
-        >
-          <Text style={styles.secondaryButtonText}>
-            Charger le lot « Strasbourg v2 » ({strasbourgSeedV2.length} lieux)
-          </Text>
-        </Pressable>
+        {SEED_LOTS.map((lot) => (
+          <Pressable
+            key={lot.label}
+            style={[styles.secondaryButton, busy && styles.buttonDisabled]}
+            disabled={busy}
+            onPress={() => handleSeed(lot.seed, lot.label)}
+          >
+            <Text style={styles.secondaryButtonText}>
+              Charger le lot « {lot.label} » ({lot.seed.length} lieux)
+            </Text>
+          </Pressable>
+        ))}
         {clubs.length > 0 ? (
           <Pressable
             style={[styles.dangerButton, busy && styles.buttonDisabled]}

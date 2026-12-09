@@ -19,13 +19,13 @@ import {
   strasbourgSeedV3,
   type SeedClub,
 } from "@/data/strasbourg";
+import { colors, radius, spacing } from "@/lib/theme";
 
 const SEED_LOTS: { label: string; seed: SeedClub[] }[] = [
   { label: "Strasbourg v1", seed: strasbourgSeed },
   { label: "Strasbourg v2", seed: strasbourgSeedV2 },
   { label: "Strasbourg v3", seed: strasbourgSeedV3 },
 ];
-import { colors, radius, spacing } from "@/lib/theme";
 
 const EXAMPLE = `nom;adresse;latitude;longitude;horaires;prix_entree;prix_biere;restrictions;telephone;site_web;notes
 Le Barberousse;6 rue du Faisan, 67000 Strasbourg;48.5821;7.7488;Mar-Mer 21h-2h · Jeu-Sam 21h-4h;;;;;Bar à rhum thème pirate`;

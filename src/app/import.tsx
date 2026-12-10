@@ -20,6 +20,7 @@ import {
   strasbourgSeedV4,
   strasbourgSeedV5,
   strasbourgSeedV6,
+  strasbourgSeedV7,
   type SeedClub,
 } from "@/data/strasbourg";
 import { colors, radius, spacing } from "@/lib/theme";
@@ -31,6 +32,7 @@ const SEED_LOTS: { label: string; seed: SeedClub[] }[] = [
   { label: "Strasbourg v4", seed: strasbourgSeedV4 },
   { label: "Strasbourg v5", seed: strasbourgSeedV5 },
   { label: "Strasbourg v6", seed: strasbourgSeedV6 },
+  { label: "Strasbourg v7", seed: strasbourgSeedV7 },
 ];
 
 const EXAMPLE = `nom;adresse;latitude;longitude;horaires;prix_entree;prix_biere;restrictions;telephone;site_web;notes

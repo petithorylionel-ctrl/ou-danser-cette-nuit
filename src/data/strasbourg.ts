@@ -368,3 +368,69 @@ export const strasbourgSeedV6: SeedClub[] = [
       "L'immense bar à bières belge sur les bords de l'Ill (depuis 2017) : plus de 400 bières (42 en pression), bar à cocktails (8€) et à shooters (2,50€), planches fromage-charcuterie. Happy hour 7j/7 17h-20h, pintes dès 3€. Vendredis et samedis DJ toute la nuit, dimanche salsa + DJ set. Ambiance conviviale, ouvert à tous",
   },
 ];
+
+export const strasbourgSeedV7: SeedClub[] = [
+  {
+    name: "Le Hoop",
+    address: "7 rue de l'Arc-en-Ciel, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours:
+      "Dès 20h · ferme 1h-1h30 en semaine, 3h30-4h le week-end (horaires variables selon soirs)",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [],
+    phone: "",
+    website: "https://www.facebook.com/HoopBar/",
+    notes:
+      "Bar-club vintage années 60 dans l'ancien Mudd (depuis 2020), fondé par Éric Husser (co-créateur du Délirium) et Thierry Omeyer : bar tout en longueur, canapés, fumoir ventilé, dancefloor au sous-sol, cocktails, tapas et bières introuvables ailleurs. Un soir, un style : des années 80 aux années 2000",
+  },
+  {
+    name: "Le Café des Anges",
+    address: "5 rue Sainte-Catherine, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours:
+      "Mer-Jeu 23h-5h · Ven-Sam 23h-7h · ouvert aussi certains dimanches (jusqu'à 5h)",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [
+      "Sélection à l'entrée signalée par des avis",
+    ],
+    phone: "03 88 36 11 69",
+    website: "https://www.cafe-des-anges.fr/",
+    notes:
+      "Petit club de la Krutenau, en plein cœur du quartier des bars : entrée gratuite, résa par Instagram ou Facebook, DJ et soirées à thème variées. Ouvert très tard le week-end, jusqu'à 7h",
+  },
+  {
+    name: "Le Fat Black Pussycat",
+    address: "3 rue Klein, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours:
+      "Mar-Sam dès 18h, ferme à 4h · Dim 22h-4h (fermé lundi, horaires variables selon sources)",
+    entryPrice: null,
+    beerPrice: 5,
+    restrictions: [],
+    phone: "03 88 16 25 60",
+    website: "",
+    notes:
+      "Bar rock underground du quartier Bourse, près de la place d'Austerlitz (depuis 2012) : concerts live et DJ sets hip-hop, funk et électro, excellents cocktails, terrasse, pinte 5€. L'adresse des oiseaux de nuit",
+  },
+  {
+    name: "Le Living Room",
+    address: "11 rue des Balayeurs, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours: "Mer-Sam 21h-4h",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [
+      "Tenue correcte exigée (portier à l'entrée)",
+    ],
+    phone: "03 88 24 10 10",
+    website: "",
+    notes:
+      "Bar-club lounge rétro-chic aux tons rouges de la Krutenau, incontournable des clubbers et étudiants (proche de la fac) : house et électro commerciale, DJ sets, fauteuils douillets, entrée gratuite habituellement. Très bondé le samedi",
+  },
+];

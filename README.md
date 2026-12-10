@@ -76,3 +76,40 @@ npx tsc --noEmit   # typage
 npx expo lint      # qualité de code
 npx expo-doctor    # santé du projet
 ```
+
+## Charger les lots de lieux prêts à l'emploi
+
+L'écran **Importer** propose des boutons qui ajoutent d'un seul clic des lots de
+lieux déjà documentés (adresses, horaires, prix, restrictions, notes) :
+
+| Lot           | Contenu                                                                  |
+| ------------- | ------------------------------------------------------------------------ |
+| Strasbourg v1 | La Kulture, La Planque, La Péniche Mécanique, Le Barberousse, La Tempête |
+| Strasbourg v2 | Le Live Club, Le Karmen Camina, Le Studio Saglio, Le Gold Club, Le K Club (Kehl) |
+| Strasbourg v3 | Le KALT, La Salamandre, Le Barco Latino, L'Orée 85, The Drunky Stork Social Club, Le Journal (Kehl) |
+| Strasbourg v4 | La Réserve 1862, Le Next Club                                            |
+| Strasbourg v5 | La Grenze, L'Elastic Bar, Le Korrigan, Le Rafiot                         |
+| Strasbourg v6 | Le R Club, Le Délirium                                                   |
+| Strasbourg v7 | Le Hoop, Le Café des Anges, Le Fat Black Pussycat, Le Living Room        |
+
+Soit **28 lieux** au total (Strasbourg + Kehl). Le dédoublonnage est automatique :
+si un lieu est déjà dans la liste, il est ignoré. L'écran Importer permet aussi
+de coller un tableau CSV (champs séparés par `;`) et de vider toute la liste.
+
+Les données sont stockées **sur chaque appareil** : pensez à charger les lots sur
+chaque navigateur / téléphone utilisé.
+
+## Mettre l'app en ligne (Vercel, gratuit)
+
+La version web peut être hébergée gratuitement sur Vercel. L'app devient
+partageable par un simple lien et la **géolocalisation fonctionne** (HTTPS).
+
+1. Créer un compte gratuit sur [vercel.com](https://vercel.com) avec son compte GitHub
+2. Cliquer sur **Add New… → Project** puis autoriser Vercel sur le dépôt
+   `ou-danser-cette-nuit` et cliquer **Import**
+3. Ne rien changer aux réglages (le fichier `vercel.json` du dépôt configure
+   tout) puis cliquer **Deploy**
+4. Attendre environ une minute : l'app est en ligne sur
+   `https://ou-danser-cette-nuit.vercel.app`
+
+Chaque nouveau commit sur `main` redéploie automatiquement la mise à jour.

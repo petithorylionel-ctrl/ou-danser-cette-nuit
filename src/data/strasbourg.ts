@@ -331,3 +331,40 @@ export const strasbourgSeedV5: SeedClub[] = [
       "Péniche bar-restaurant-club amarrée sur l'Ill : tapas, terrasses sur les ponts, live et DJ sets le week-end dans la partie club. Soirées étudiantes les mercredis et jeudis. De l'after-dîner à la danse, au fil de l'eau",
   },
 ];
+
+export const strasbourgSeedV6: SeedClub[] = [
+  {
+    name: "Le R Club",
+    address: "24 Place des Halles, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours:
+      "Jeu, Ven, Sam et veilles de férié : 23h-6h",
+    entryPrice: 10,
+    beerPrice: null,
+    restrictions: [
+      "Tenue élégante requise",
+    ],
+    phone: "",
+    website: "https://www.r-club.fr",
+    notes:
+      "Discothèque emblématique du centre (depuis 1998), place des Halles, parking P2 à quelques mètres : DJ résidents et invités, soirées à thème, cocktails signature, tables VIP sur réservation (fortement recommandée). Entrée 10€ sans conso, 15€ avec boisson incluse, vestiaire 2€. Ferme à 6h",
+  },
+  {
+    name: "Le Délirium",
+    address: "5 Quai de Paris, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours:
+      "Lun-Mer 17h-2h · Jeu-Sam 17h-4h (horaires variables selon sources)",
+    entryPrice: null,
+    beerPrice: 3,
+    restrictions: [
+      "Jogging signalé refusé à l'entrée par certains avis",
+    ],
+    phone: "",
+    website: "https://deliriumcafestrasbourg.fr/",
+    notes:
+      "L'immense bar à bières belge sur les bords de l'Ill (depuis 2017) : plus de 400 bières (42 en pression), bar à cocktails (8€) et à shooters (2,50€), planches fromage-charcuterie. Happy hour 7j/7 17h-20h, pintes dès 3€. Vendredis et samedis DJ toute la nuit, dimanche salsa + DJ set. Ambiance conviviale, ouvert à tous",
+  },
+];

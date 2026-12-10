@@ -270,3 +270,64 @@ export const strasbourgSeedV4: SeedClub[] = [
       "Institution de la Petite France depuis 1972, Place des Moulins. Entrée 12-20€ selon soirée ; étudiants et filles 5€ avec une conso (avant 1h le vendredi, avant minuit le samedi). Bouteilles dès 70€, tables VIP sur réservation",
   },
 ];
+
+export const strasbourgSeedV5: SeedClub[] = [
+  {
+    name: "La Grenze",
+    address: "23 rue Georges Wodli, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours:
+      "Printemps-été : Mer-Sam 17h-0h30 · Dim 15h-21h · automne : ouverture les jours d'événements uniquement",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: ["Lieu inclusif, zéro tolérance harcèlement et discriminations"],
+    phone: "",
+    website: "https://www.lagrenze.eu/",
+    notes:
+      "Graaande terrasse culturelle et salle de concert à but non lucratif sur une friche SNCF, près du quartier gare : DJ sets, concerts, ateliers, apéros dansants, cantine. Prix libres, ambiance bienveillante. Accessible PMR",
+  },
+  {
+    name: "L'Elastic Bar",
+    address: "27 rue des Orphelins, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours: "Mar-Ven 17h-4h · Sam 20h-4h · Dim-Lun fermé",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [],
+    phone: "",
+    website: "https://www.elastic-bar.fr/",
+    notes:
+      "Bar-club underground mythique de la Krutenau, déco tattoo : concerts rock, du fifties au hardcore, électro, power manouche, DJs. Entrée souvent 5€ pour les concerts. Esprit indé et crew éclectique",
+  },
+  {
+    name: "Le Korrigan",
+    address: "20 rue du Vieux Marché aux Grains, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours: "Mar-Sam 22h-4h · Dim-Lun fermé",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [],
+    phone: "03 92 01 83 74",
+    website: "https://www.facebook.com/lekorrigan.strasbourg/",
+    notes:
+      "Bar festif et dansant populaire à deux pas de la cathédrale : caveau, terrasse, punch maison, cocktails, happy hour 22h-minuit. Deux pièces (une pour danser, une plus calme). Le bar des fins de soirée, souvent gratuit (2-5€ les soirées spéciales). Peu de monde avant minuit",
+  },
+  {
+    name: "Le Rafiot",
+    address: "Quai des Pêcheurs, 67000 Strasbourg",
+    latitude: null,
+    longitude: null,
+    openingHours:
+      "Tous les jours 11h-1h30 · Le Rafiot Club : Jeu-Sam 22h-4h (et veilles de férié)",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [],
+    phone: "03 88 36 36 16",
+    website: "https://rafiot.net/",
+    notes:
+      "Péniche bar-restaurant-club amarrée sur l'Ill : tapas, terrasses sur les ponts, live et DJ sets le week-end dans la partie club. Soirées étudiantes les mercredis et jeudis. De l'after-dîner à la danse, au fil de l'eau",
+  },
+];

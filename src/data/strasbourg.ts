@@ -323,12 +323,12 @@ export const strasbourgSeedV5: SeedClub[] = [
     openingHours:
       "Tous les jours 11h-1h30 · Le Rafiot Club : Jeu-Sam 22h-4h (et veilles de férié)",
     entryPrice: null,
-    beerPrice: null,
+    beerPrice: 4.5,
     restrictions: [],
     phone: "03 88 36 36 16",
     website: "https://rafiot.net/",
     notes:
-      "Péniche bar-restaurant-club amarrée sur l'Ill : tapas, terrasses sur les ponts, live et DJ sets le week-end dans la partie club. Soirées étudiantes les mercredis et jeudis. De l'after-dîner à la danse, au fil de l'eau",
+      "Péniche bar-restaurant-club amarrée sur l'Ill : tapas, terrasses sur les ponts, live et DJ sets le week-end dans la partie club. Soirées étudiantes les mercredis et jeudis. Bière 4,50€ servie en gobelet, vestiaire 2€, entrée gratuite le vendredi. Avis de soirée : musique house sans finesse. De l'after-dîner à la danse, au fil de l'eau",
   },
 ];
 

@@ -1,3 +1,4 @@
+import Head from "expo-router/head";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ClubsProvider } from "@/lib/clubs";
@@ -6,6 +7,11 @@ import { colors } from "@/lib/theme";
 export default function RootLayout() {
   return (
     <ClubsProvider>
+      <Head>
+        <meta name="theme-color" content={colors.background} />
+        <meta name="color-scheme" content="dark" />
+        <style>{`a, a:visited { color: ${colors.accent} !important; }`}</style>
+      </Head>
       <StatusBar style="light" />
       <Stack
         screenOptions={{

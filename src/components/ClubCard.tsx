@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 
+import { latestClosing } from "@/lib/hours";
 import { colors, radius, spacing } from "@/lib/theme";
 import type { Club } from "@/types";
 
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export function ClubCard({ club, distanceLabel }: Props) {
+  const lateClosing = latestClosing(club.openingHours);
   return (
     <View style={styles.card}>
       <View style={styles.headerRow}>
@@ -23,6 +25,7 @@ export function ClubCard({ club, distanceLabel }: Props) {
         </Text>
       ) : null}
       <View style={styles.chipRow}>
+        {lateClosing ? <Chip label={`🌙 Ferme à ${lateClosing.label}`} late /> : null}
         <Chip label={priceLabel(club.entryPrice, "entrée")} />
         <Chip label={priceLabel(club.beerPrice, "bière")} />
         {club.restrictions.slice(0, 2).map((restriction) => (
@@ -36,10 +39,10 @@ export function ClubCard({ club, distanceLabel }: Props) {
   );
 }
 
-function Chip({ label }: { label: string }) {
+function Chip({ label, late = false }: { label: string; late?: boolean }) {
   return (
-    <View style={styles.chip}>
-      <Text style={styles.chipText}>{label}</Text>
+    <View style={[styles.chip, late && styles.chipLate]}>
+      <Text style={[styles.chipText, late && styles.chipTextLate]}>{label}</Text>
     </View>
   );
 }
@@ -93,5 +96,14 @@ const styles = StyleSheet.create({
   chipText: {
     color: colors.text,
     fontSize: 12,
+  },
+  chipLate: {
+    backgroundColor: "transparent",
+    borderWidth: 1,
+    borderColor: colors.accent,
+  },
+  chipTextLate: {
+    color: colors.accent,
+    fontWeight: "700",
   },
 });

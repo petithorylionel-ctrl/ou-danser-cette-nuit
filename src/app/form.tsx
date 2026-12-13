@@ -66,6 +66,7 @@ function ClubForm({
   const [phone, setPhone] = useState(existing?.phone ?? "");
   const [website, setWebsite] = useState(existing?.website ?? "");
   const [notes, setNotes] = useState(existing?.notes ?? "");
+  const [events, setEvents] = useState(existing?.events ?? "");
   const [error, setError] = useState<string | null>(null);
 
   const handleSave = async () => {
@@ -99,6 +100,7 @@ function ClubForm({
       phone: phone.trim(),
       website: website.trim(),
       notes: notes.trim(),
+      events: events.trim() || null,
     };
 
     if (existing) {
@@ -181,6 +183,13 @@ function ClubForm({
           value={notes}
           onChangeText={setNotes}
           placeholder="Ambiance, musique…"
+          multiline
+        />
+        <Field
+          label="Soirées / programme (thème, DJ… séparés par des virgules)"
+          value={events}
+          onChangeText={setEvents}
+          placeholder="Ex : ven 21/6 — House, DJ Kayla · sam 22/6 — Soirée 90s"
           multiline
         />
         {error ? <Text style={styles.error}>{error}</Text> : null}

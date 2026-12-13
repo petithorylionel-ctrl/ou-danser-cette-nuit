@@ -91,10 +91,19 @@ lieux déjà documentés (adresses, horaires, prix, restrictions, notes) :
 | Strasbourg v5 | La Grenze, L'Elastic Bar, Le Korrigan, Le Rafiot                         |
 | Strasbourg v6 | Le R Club, Le Délirium                                                   |
 | Strasbourg v7 | Le Hoop, Le Café des Anges, Le Fat Black Pussycat, Le Living Room        |
+| Strasbourg v8 | Le Blue Moon, Bar Le Festival                                            |
 
-Soit **28 lieux** au total (Strasbourg + Kehl). Le dédoublonnage est automatique :
+Soit **30 lieux** au total (Strasbourg + Kehl). Le dédoublonnage est automatique :
 si un lieu est déjà dans la liste, il est ignoré. L'écran Importer permet aussi
 de coller un tableau CSV (champs séparés par `;`) et de vider toute la liste.
+
+Les lieux qui ferment à 4h ou plus tard portent un badge 🌙 « Ferme à Xh » :
+ce sont ceux où finir la nuit.
+
+Convention : quand le prix d'entrée change selon le jour (ex : gratuit le
+vendredi, payant le samedi), on l'indique dans le champ **Restrictions**. Quant
+à l'heure limite d'entrée, faute d'info officielle, on retient la règle
+générale : **dernière entrée environ une heure avant la fermeture**.
 
 Les données sont stockées **sur chaque appareil** : pensez à charger les lots sur
 chaque navigateur / téléphone utilisé.

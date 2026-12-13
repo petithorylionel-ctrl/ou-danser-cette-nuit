@@ -12,6 +12,7 @@ import { ClubMap } from "@/components/ClubMap";
 import { confirmAction } from "@/lib/confirm";
 import { useClubs } from "@/lib/clubs";
 import { distanceKm, formatDistance, mapsUrl, useUserLocation } from "@/lib/geo";
+import { latestClosing } from "@/lib/hours";
 import { colors, radius, spacing } from "@/lib/theme";
 
 export default function ClubDetailScreen() {
@@ -31,6 +32,7 @@ export default function ClubDetailScreen() {
     );
   }
 
+  const lateClosing = latestClosing(club.openingHours);
   const distance =
     coords && club.latitude !== null && club.longitude !== null
       ? formatDistance(
@@ -66,6 +68,7 @@ export default function ClubDetailScreen() {
       </Section>
 
       <Section title="Horaires">
+        {lateClosing ? <Text style={styles.lateBadge}>🌙 Ferme à {lateClosing.label} — un des derniers lieux de la nuit</Text> : null}
         <Text style={styles.value}>{club.openingHours || "Non renseignés"}</Text>
       </Section>
 
@@ -90,6 +93,12 @@ export default function ClubDetailScreen() {
       {club.notes ? (
         <Section title="Notes">
           <Text style={styles.value}>{club.notes}</Text>
+        </Section>
+      ) : null}
+
+      {club.events ? (
+        <Section title="Soirées / programme">
+          <Text style={styles.value}>{club.events}</Text>
         </Section>
       ) : null}
 
@@ -180,6 +189,11 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 15,
     lineHeight: 22,
+  },
+  lateBadge: {
+    color: colors.accent,
+    fontSize: 14,
+    fontWeight: "700",
   },
   actionLink: {
     color: colors.accent,

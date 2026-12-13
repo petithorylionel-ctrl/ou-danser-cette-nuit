@@ -11,6 +11,7 @@ export type Club = {
   phone: string;
   website: string;
   notes: string;
+  events?: string | null;
   updatedAt: number;
 };
 
@@ -26,4 +27,5 @@ export const emptyClub = (): Omit<Club, "id" | "updatedAt"> => ({
   phone: "",
   website: "",
   notes: "",
+  events: null,
 });

@@ -79,8 +79,8 @@ export const strasbourgSeedV2: SeedClub[] = [
   {
     name: "Le Live Club",
     address: "1 rue du Miroir, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5815,
+    longitude: 7.7485,
     openingHours: "Mer 23h-5h · Jeu-Sam 23h-7h · Dim-Mar fermé",
     entryPrice: null,
     beerPrice: null,
@@ -93,8 +93,8 @@ export const strasbourgSeedV2: SeedClub[] = [
   {
     name: "Le Karmen Camina",
     address: "4 cour des Cigarières, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5827,
+    longitude: 7.7653,
     openingHours: "Soirées Klub : 23h-6h30 (samedi et veilles de fête)",
     entryPrice: 13,
     beerPrice: null,
@@ -107,8 +107,8 @@ export const strasbourgSeedV2: SeedClub[] = [
   {
     name: "Le Studio Saglio",
     address: "16 rue Saglio, 67100 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5685,
+    longitude: 7.771,
     openingHours: "Ven-Sam 22h-6h",
     entryPrice: null,
     beerPrice: null,
@@ -166,8 +166,8 @@ export const strasbourgSeedV3: SeedClub[] = [
   {
     name: "La Salamandre",
     address: "3 rue Paul Janet, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.58,
+    longitude: 7.7585,
     openingHours: "Jeu-Sam 23h-7h",
     entryPrice: null,
     beerPrice: null,
@@ -239,8 +239,8 @@ export const strasbourgSeedV4: SeedClub[] = [
   {
     name: "La Réserve 1862",
     address: "25 rue des Tonneliers, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5819,
+    longitude: 7.7462,
     openingHours: "Mer-Sam 23h30-6h",
     entryPrice: null,
     beerPrice: null,
@@ -255,8 +255,8 @@ export const strasbourgSeedV4: SeedClub[] = [
   {
     name: "Le Next Club",
     address: "Place des Moulins, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5797,
+    longitude: 7.7373,
     openingHours: "Ven-Sam 23h30-5h · jeudis Student Party ponctuels dès 23h",
     entryPrice: null,
     beerPrice: null,
@@ -275,8 +275,8 @@ export const strasbourgSeedV5: SeedClub[] = [
   {
     name: "La Grenze",
     address: "23 rue Georges Wodli, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5896,
+    longitude: 7.7335,
     openingHours:
       "Printemps-été : Mer-Sam 17h-0h30 · Dim 15h-21h · automne : ouverture les jours d'événements uniquement",
     entryPrice: null,
@@ -290,8 +290,8 @@ export const strasbourgSeedV5: SeedClub[] = [
   {
     name: "L'Elastic Bar",
     address: "27 rue des Orphelins, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5842,
+    longitude: 7.7487,
     openingHours: "Mar-Ven 17h-4h · Sam 20h-4h · Dim-Lun fermé",
     entryPrice: null,
     beerPrice: null,
@@ -304,8 +304,8 @@ export const strasbourgSeedV5: SeedClub[] = [
   {
     name: "Le Korrigan",
     address: "20 rue du Vieux Marché aux Grains, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5817,
+    longitude: 7.7444,
     openingHours: "Mar-Sam 22h-4h · Dim-Lun fermé",
     entryPrice: null,
     beerPrice: null,
@@ -318,8 +318,8 @@ export const strasbourgSeedV5: SeedClub[] = [
   {
     name: "Le Rafiot",
     address: "Quai des Pêcheurs, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5807,
+    longitude: 7.7625,
     openingHours:
       "Tous les jours 11h-1h30 · Le Rafiot Club : Jeu-Sam 22h-4h (et veilles de férié)",
     entryPrice: null,
@@ -336,8 +336,8 @@ export const strasbourgSeedV6: SeedClub[] = [
   {
     name: "Le R Club",
     address: "24 Place des Halles, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5852,
+    longitude: 7.7342,
     openingHours:
       "Jeu, Ven, Sam et veilles de férié : 23h-6h",
     entryPrice: 10,
@@ -353,8 +353,8 @@ export const strasbourgSeedV6: SeedClub[] = [
   {
     name: "Le Délirium",
     address: "5 Quai de Paris, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5846,
+    longitude: 7.7423,
     openingHours:
       "Lun-Mer 17h-2h · Jeu-Sam 17h-4h (horaires variables selon sources)",
     entryPrice: null,
@@ -373,8 +373,8 @@ export const strasbourgSeedV7: SeedClub[] = [
   {
     name: "Le Hoop",
     address: "7 rue de l'Arc-en-Ciel, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5836,
+    longitude: 7.7477,
     openingHours:
       "Dès 20h · ferme 1h-1h30 en semaine, 3h30-4h le week-end (horaires variables selon soirs)",
     entryPrice: null,
@@ -388,8 +388,8 @@ export const strasbourgSeedV7: SeedClub[] = [
   {
     name: "Le Café des Anges",
     address: "5 rue Sainte-Catherine, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.581,
+    longitude: 7.7572,
     openingHours:
       "Mer-Jeu 23h-5h · Ven-Sam 23h-7h · ouvert aussi certains dimanches (jusqu'à 5h)",
     entryPrice: null,
@@ -405,8 +405,8 @@ export const strasbourgSeedV7: SeedClub[] = [
   {
     name: "Le Fat Black Pussycat",
     address: "3 rue Klein, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5786,
+    longitude: 7.7529,
     openingHours:
       "Mar-Sam dès 18h, ferme à 4h · Dim 22h-4h (fermé lundi, horaires variables selon sources)",
     entryPrice: null,
@@ -420,8 +420,8 @@ export const strasbourgSeedV7: SeedClub[] = [
   {
     name: "Le Living Room",
     address: "11 rue des Balayeurs, 67000 Strasbourg",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5809,
+    longitude: 7.7637,
     openingHours: "Mer-Sam 21h-4h",
     entryPrice: null,
     beerPrice: null,
@@ -432,5 +432,37 @@ export const strasbourgSeedV7: SeedClub[] = [
     website: "",
     notes:
       "Bar-club lounge rétro-chic aux tons rouges de la Krutenau, incontournable des clubbers et étudiants (proche de la fac) : house et électro commerciale, DJ sets, fauteuils douillets, entrée gratuite habituellement. Très bondé le samedi",
+  },
+];
+
+export const strasbourgSeedV8: SeedClub[] = [
+  {
+    name: "Le Blue Moon",
+    address: "24 rue des Poules, 67000 Strasbourg",
+    latitude: 48.5795,
+    longitude: 7.7565,
+    openingHours:
+      "Lun-Mer 17h-0h · Jeu-Ven 17h-3h · Sam 18h-3h · Dim fermé",
+    entryPrice: null,
+    beerPrice: 3,
+    restrictions: [],
+    phone: "03 67 97 71 74",
+    website: "https://www.instagram.com/bluemoonstrasbourg/",
+    notes:
+      "Bar à cocktails réputé de la Krutenau, à deux pas de la place d'Austerlitz : cocktails frais et originaux, mocktails sur mesure, billard, terrasse, esprit rock avec petite scène live et concerts. Happy hour, la salle de concert rock qui ne dit pas son nom",
+  },
+  {
+    name: "Bar Le Festival",
+    address: "4 rue Sainte-Catherine, 67000 Strasbourg",
+    latitude: 48.5801,
+    longitude: 7.7568,
+    openingHours: "Jeu-Sam 23h-4h (certaines sources annoncent une ouverture dès 17h ou 22h)",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [],
+    phone: "03 88 16 54 37",
+    website: "https://strasbourgfestival.com/",
+    notes:
+      "Bar mythique de la rue Sainte-Catherine depuis 1989, au cœur du quartier des bars de la Krutenau : cocktails originaux, planches charcuterie-fromage, before puis soirée. L'équipe (bar et videur) est saluée comme respectueuse par les habitués",
   },
 ];

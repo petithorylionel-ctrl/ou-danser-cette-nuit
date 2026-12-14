@@ -291,8 +291,8 @@ export const strasbourgSeedV5: SeedClub[] = [
   {
     name: "L'Elastic Bar",
     address: "27 rue des Orphelins, 67000 Strasbourg",
-    latitude: 48.5842,
-    longitude: 7.7487,
+    latitude: 48.5797,
+    longitude: 7.7557,
     openingHours: "Mar-Ven 17h-4h · Sam 20h-4h · Dim-Lun fermé",
     entryPrice: null,
     beerPrice: null,
@@ -338,8 +338,8 @@ export const strasbourgSeedV6: SeedClub[] = [
   {
     name: "Le R Club",
     address: "24 Place des Halles, 67000 Strasbourg",
-    latitude: 48.5852,
-    longitude: 7.7342,
+    latitude: 48.5853,
+    longitude: 7.7418,
     openingHours:
       "Jeu, Ven, Sam et veilles de férié : 23h-6h",
     entryPrice: 10,

@@ -264,8 +264,9 @@ export default function CarteScreen() {
               </Text>
             ) : null}
             <Text style={styles.legend}>
-              🚋 Tram D jusqu'à Kehl (arrêt près du Journal) · Tram F jusqu'à l'Elsau
-              (Orée 85) · navette Gold Club : départ Place de l'Étoile (voir fiche)
+              🚋 Tram D jusqu&apos;à Kehl (arrêt près du Journal) · Tram F jusqu&apos;à
+              l&apos;Elsau (Orée 85) · navette Gold Club : départ Place de l&apos;Étoile
+              (voir fiche)
             </Text>
           </View>
         </>

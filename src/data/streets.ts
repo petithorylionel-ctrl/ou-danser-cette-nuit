@@ -100,6 +100,14 @@ export const strasbourgStreets: StreetLine[] = [
     ],
   },
   {
+    name: "rue La Fayette",
+    points: [
+      { latitude: 48.5652, longitude: 7.7438 },
+      { latitude: 48.5609, longitude: 7.7451 },
+      { latitude: 48.5568, longitude: 7.7462 },
+    ],
+  },
+  {
     name: "rue de l'Arc-en-Ciel",
     points: [
       { latitude: 48.5862, longitude: 7.7355 },

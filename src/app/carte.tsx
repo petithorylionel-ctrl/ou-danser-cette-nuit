@@ -21,7 +21,8 @@ const stateColors: Record<OpenState, string> = {
 const PAD_PX = 90;
 const KM_PER_DEG_LAT = 111;
 const ZOOM_LEVELS = [34, 52, 78, 115];
-const LABEL_WIDTH = 96;
+const LABEL_WIDTH = 74;
+const LABEL_ROW = 15;
 
 export default function CarteScreen() {
   const { clubs, loading } = useClubs();
@@ -96,18 +97,14 @@ export default function CarteScreen() {
 
     const placed: { x: number; y: number }[] = [];
     const venues = withPoints.map(({ club, point }) => {
-      const candidates = [
-        { dy: -16 },
-        { dy: 32 },
-        { dy: -34 },
-        { dy: 50 },
-      ];
+      const candidates = [{ dy: -13 }, { dy: 25 }, { dy: -27 }, { dy: 41 }];
       let labelDy: number | null = null;
       for (const candidate of candidates) {
         const lx = point.x;
         const ly = point.y + candidate.dy;
         const free = !placed.some(
-          (spot) => Math.abs(spot.x - lx) < LABEL_WIDTH && Math.abs(spot.y - ly) < 19,
+          (spot) =>
+            Math.abs(spot.x - lx) < LABEL_WIDTH && Math.abs(spot.y - ly) < LABEL_ROW,
         );
         if (free) {
           placed.push({ x: lx, y: ly });
@@ -187,7 +184,7 @@ export default function CarteScreen() {
                           ? "#3a4a5e"
                           : colors.border
                     }
-                    strokeWidth={street.tram ? 3.5 : street.water ? 6 : 2.5}
+                    strokeWidth={street.tram ? 3 : street.water ? 5 : 2}
                     fill="none"
                     strokeLinecap="round"
                     strokeDasharray={street.tram ? "10 7" : undefined}
@@ -200,7 +197,7 @@ export default function CarteScreen() {
                       x={street.projected[0].x + 8}
                       y={street.projected[0].y - 6}
                       fill={street.tram ? "#9a86f5" : colors.textDim}
-                      fontSize={12}
+                      fontSize={10.5}
                       opacity={0.8}
                     >
                       {street.name}
@@ -212,16 +209,16 @@ export default function CarteScreen() {
                     <Circle
                       cx={layout.userPoint.x}
                       cy={layout.userPoint.y}
-                      r={9}
+                      r={7}
                       fill="transparent"
                       stroke="#4ecdc4"
-                      strokeWidth={3}
+                      strokeWidth={2.5}
                     />
                     <SvgText
                       x={layout.userPoint.x}
-                      y={layout.userPoint.y + 26}
+                      y={layout.userPoint.y + 22}
                       fill="#4ecdc4"
-                      fontSize={13}
+                      fontSize={11}
                       fontWeight="700"
                       textAnchor="middle"
                     >
@@ -305,10 +302,10 @@ function VenueMarker({
       <Circle
         cx={point.x}
         cy={point.y}
-        r={state === "closed" ? 6 : 8}
+        r={state === "closed" ? 4.5 : 5.5}
         fill={stateColors[state]}
         stroke={state === "open" ? "#ffffff" : "transparent"}
-        strokeWidth={1.5}
+        strokeWidth={1}
         onPress={onPress}
       />
       {labelDy !== null ? (
@@ -316,7 +313,7 @@ function VenueMarker({
           x={point.x}
           y={point.y + labelDy}
           fill={state === "open" ? colors.text : colors.textDim}
-          fontSize={14}
+          fontSize={11}
           fontWeight={state === "open" ? "700" : "500"}
           textAnchor="middle"
           onPress={onPress}
@@ -327,9 +324,9 @@ function VenueMarker({
       {labelDy !== null && distance ? (
         <SvgText
           x={point.x}
-          y={point.y + labelDy + 17}
+          y={point.y + labelDy + 13}
           fill={colors.textDim}
-          fontSize={12}
+          fontSize={9.5}
           textAnchor="middle"
           onPress={onPress}
         >

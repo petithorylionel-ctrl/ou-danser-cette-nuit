@@ -1,12 +1,6 @@
 import { useRouter, Stack } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Polyline, Text as SvgText } from "react-native-svg";
 
 import { strasbourgStreets } from "@/data/streets";
@@ -27,11 +21,12 @@ const stateColors: Record<OpenState, string> = {
 const PAD_PX = 90;
 const KM_PER_DEG_LAT = 111;
 const ZOOM_LEVELS = [34, 52, 78, 115];
+const LABEL_WIDTH = 96;
 
 export default function CarteScreen() {
   const { clubs, loading } = useClubs();
   const { coords, permission } = useUserLocation();
-  const [zoomIndex, setZoomIndex] = useState(1);
+  const [zoomIndex, setZoomIndex] = useState(2);
   const [now, setNow] = useState(() => new Date());
   const router = useRouter();
 
@@ -84,14 +79,42 @@ export default function CarteScreen() {
         ? project(coords.latitude, coords.longitude)
         : null;
 
+    const withPoints = located
+      .map((club) => ({
+        club,
+        point: project(club.latitude as number, club.longitude as number),
+      }))
+      .sort((a, b) => a.point.x - b.point.x || a.point.y - b.point.y);
+
+    const placed: { x: number; y: number }[] = [];
+    const venues = withPoints.map(({ club, point }) => {
+      const candidates = [
+        { dy: -16 },
+        { dy: 32 },
+        { dy: -34 },
+        { dy: 50 },
+      ];
+      let labelDy: number | null = null;
+      for (const candidate of candidates) {
+        const lx = point.x;
+        const ly = point.y + candidate.dy;
+        const free = !placed.some(
+          (spot) => Math.abs(spot.x - lx) < LABEL_WIDTH && Math.abs(spot.y - ly) < 19,
+        );
+        if (free) {
+          placed.push({ x: lx, y: ly });
+          labelDy = candidate.dy;
+          break;
+        }
+      }
+      return { club, point, labelDy };
+    });
+
     return {
       width,
       height,
       userPoint,
-      venues: located.map((club) => ({
-        club,
-        point: project(club.latitude as number, club.longitude as number),
-      })),
+      venues,
       streets: strasbourgStreets.map((street) => ({
         ...street,
         projected: street.points.map((point) => project(point.latitude, point.longitude)),
@@ -150,7 +173,7 @@ export default function CarteScreen() {
                       .map((point) => `${point.x},${point.y}`)
                       .join(" ")}
                     stroke={street.water ? "#3a4a5e" : colors.border}
-                    strokeWidth={street.water ? 6 : 3}
+                    strokeWidth={street.water ? 6 : 2.5}
                     fill="none"
                     strokeLinecap="round"
                   />
@@ -160,10 +183,10 @@ export default function CarteScreen() {
                     <SvgText
                       key={`street-label-${index}`}
                       x={street.projected[0].x + 8}
-                      y={street.projected[0].y - 8}
+                      y={street.projected[0].y - 6}
                       fill={colors.textDim}
-                      fontSize={13}
-                      opacity={0.85}
+                      fontSize={12}
+                      opacity={0.7}
                     >
                       {street.name}
                     </SvgText>
@@ -191,11 +214,12 @@ export default function CarteScreen() {
                     </SvgText>
                   </>
                 ) : null}
-                {layout.venues.map(({ club, point }) => (
+                {layout.venues.map(({ club, point, labelDy }) => (
                   <VenueMarker
                     key={club.id}
                     club={club}
                     point={point}
+                    labelDy={labelDy}
                     userCoords={coords}
                     now={now}
                     onPress={() =>
@@ -234,12 +258,14 @@ export default function CarteScreen() {
 function VenueMarker({
   club,
   point,
+  labelDy,
   userCoords,
   now,
   onPress,
 }: {
   club: Club;
   point: { x: number; y: number };
+  labelDy: number | null;
   userCoords: { latitude: number; longitude: number } | null;
   now: Date;
   onPress: () => void;
@@ -255,7 +281,7 @@ function VenueMarker({
   const label = late ? `🌙 ${club.name}` : club.name;
 
   return (
-    <Pressable onPress={onPress} hitSlop={6}>
+    <>
       <Circle
         cx={point.x}
         cy={point.y}
@@ -263,29 +289,34 @@ function VenueMarker({
         fill={stateColors[state]}
         stroke={state === "open" ? "#ffffff" : "transparent"}
         strokeWidth={1.5}
+        onPress={onPress}
       />
-      <SvgText
-        x={point.x}
-        y={point.y - 14}
-        fill={state === "open" ? colors.text : colors.textDim}
-        fontSize={15}
-        fontWeight={state === "open" ? "700" : "500"}
-        textAnchor="middle"
-      >
-        {label}
-      </SvgText>
-      {distance ? (
+      {labelDy !== null ? (
         <SvgText
           x={point.x}
-          y={point.y + 26}
-          fill={colors.textDim}
-          fontSize={13}
+          y={point.y + labelDy}
+          fill={state === "open" ? colors.text : colors.textDim}
+          fontSize={14}
+          fontWeight={state === "open" ? "700" : "500"}
           textAnchor="middle"
+          onPress={onPress}
+        >
+          {label}
+        </SvgText>
+      ) : null}
+      {labelDy !== null && distance ? (
+        <SvgText
+          x={point.x}
+          y={point.y + labelDy + 17}
+          fill={colors.textDim}
+          fontSize={12}
+          textAnchor="middle"
+          onPress={onPress}
         >
           {distance}
         </SvgText>
       ) : null}
-    </Pressable>
+    </>
   );
 }
 

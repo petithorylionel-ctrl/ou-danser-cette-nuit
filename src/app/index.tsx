@@ -26,11 +26,18 @@ export default function ClubsListScreen() {
         options={{
           title: "Où danser cette nuit ?",
           headerRight: () => (
-            <Link href="/import" asChild>
-              <Pressable hitSlop={8}>
-                <Text style={styles.headerLink}>Importer</Text>
-              </Pressable>
-            </Link>
+            <View style={styles.headerLinks}>
+              <Link href="/carte" asChild>
+                <Pressable hitSlop={8}>
+                  <Text style={styles.headerLink}>Carte</Text>
+                </Pressable>
+              </Link>
+              <Link href="/import" asChild>
+                <Pressable hitSlop={8}>
+                  <Text style={styles.headerLink}>Importer</Text>
+                </Pressable>
+              </Link>
+            </View>
           ),
         }}
       />
@@ -117,6 +124,10 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "700",
     marginTop: -2,
+  },
+  headerLinks: {
+    flexDirection: "row",
+    gap: 16,
   },
   headerLink: {
     color: colors.accent,

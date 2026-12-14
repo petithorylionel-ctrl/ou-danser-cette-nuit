@@ -1,18 +1,32 @@
 import { Link, Stack } from "expo-router";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { useClubs } from "@/lib/clubs";
 import { distanceKm, formatDistance, useUserLocation } from "@/lib/geo";
 import { latestClosing } from "@/lib/hours";
+import { openState, type OpenState } from "@/lib/opening";
 import { colors, radius, spacing } from "@/lib/theme";
 import type { Club } from "@/types";
 
 const PAD = 9;
 
+const stateColors: Record<OpenState, string> = {
+  open: "#3fbf6f",
+  closing: "#f5a623",
+  closed: colors.accent,
+  unknown: colors.textDim,
+};
+
 export default function CarteScreen() {
   const { clubs, loading } = useClubs();
   const { coords, permission } = useUserLocation();
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(id);
+  }, []);
 
   const plotted = useMemo(() => {
     const located = clubs.filter(
@@ -81,13 +95,18 @@ export default function CarteScreen() {
               </View>
             ) : null}
             {plotted.venues.map(({ club, point }) => (
-              <Point key={club.id} club={club} point={point} userCoords={coords} />
+              <Point key={club.id} club={club} point={point} userCoords={coords} now={now} />
             ))}
           </View>
           <Text style={styles.legend}>
-            <Text style={styles.legendAccent}>●</Text> lieu ouvert tard (🌙) ·{" "}
-            <Text style={styles.legendDim}>●</Text> autre lieu
+            <Text style={{ color: stateColors.open }}>●</Text> ouvert ·{" "}
+            <Text style={{ color: stateColors.closing }}>●</Text> dernière entrée ·{" "}
+            <Text style={{ color: stateColors.closed }}>●</Text> fermé ·{" "}
+            <Text style={{ color: stateColors.unknown }}>●</Text> horaire inconnu
             {plotted.userPoint ? " · ○ vous êtes ici" : ""}
+          </Text>
+          <Text style={styles.legend}>
+            🌙 = ferme tard (4h ou plus) · couleurs mises à jour chaque minute
           </Text>
           {permission === "denied" ? (
             <Text style={styles.legend}>
@@ -112,12 +131,15 @@ function Point({
   club,
   point,
   userCoords,
+  now,
 }: {
   club: Club;
   point: { left: number; top: number };
   userCoords: { latitude: number; longitude: number } | null;
+  now: Date;
 }) {
   const late = latestClosing(club.openingHours) !== null;
+  const state = openState(club.openingHours, now);
   const distance =
     userCoords && club.latitude !== null && club.longitude !== null
       ? formatDistance(
@@ -132,9 +154,9 @@ function Point({
       style={{ left: `${point.left}%`, top: `${point.top}%` }}
     >
       <Pressable style={styles.point}>
-        <View style={[styles.pin, late ? styles.pinLate : styles.pinNormal]} />
-        <Text style={[styles.name, late ? styles.nameLate : null]} numberOfLines={1}>
-          {club.name}
+        <View style={[styles.pin, { backgroundColor: stateColors[state] }]} />
+        <Text style={[styles.name, state === "open" && styles.nameOpen]} numberOfLines={1}>
+          {late ? `🌙 ${club.name}` : club.name}
         </Text>
         {distance ? <Text style={styles.distance}>{distance}</Text> : null}
       </Pressable>
@@ -182,21 +204,15 @@ const styles = StyleSheet.create({
     height: 9,
     borderRadius: 5,
   },
-  pinLate: {
-    backgroundColor: colors.accent,
-  },
-  pinNormal: {
-    backgroundColor: colors.textDim,
-  },
   name: {
-    color: colors.text,
+    color: colors.textDim,
     fontSize: 9,
     marginTop: 2,
     textAlign: "center",
   },
-  nameLate: {
-    color: colors.accent,
-    fontWeight: "700",
+  nameOpen: {
+    color: colors.text,
+    fontWeight: "600",
   },
   distance: {
     color: colors.textDim,

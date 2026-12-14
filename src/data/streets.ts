@@ -1,6 +1,7 @@
 export type StreetLine = {
   name?: string;
   water?: boolean;
+  tram?: string;
   points: { latitude: number; longitude: number }[];
 };
 
@@ -80,6 +81,68 @@ export const strasbourgStreets: StreetLine[] = [
       { latitude: 48.5705, longitude: 7.7450 },
       { latitude: 48.5692, longitude: 7.7360 },
       { latitude: 48.5665, longitude: 7.7300 },
+    ],
+  },
+  {
+    name: "rue de la Krutenau",
+    points: [
+      { latitude: 48.5787, longitude: 7.7520 },
+      { latitude: 48.5800, longitude: 7.7580 },
+      { latitude: 48.5810, longitude: 7.7635 },
+    ],
+  },
+  {
+    name: "rue Sainte-Catherine",
+    points: [
+      { latitude: 48.5818, longitude: 7.7538 },
+      { latitude: 48.5835, longitude: 7.7568 },
+      { latitude: 48.5842, longitude: 7.7588 },
+    ],
+  },
+  {
+    name: "rue de l'Arc-en-Ciel",
+    points: [
+      { latitude: 48.5862, longitude: 7.7355 },
+      { latitude: 48.5850, longitude: 7.7388 },
+      { latitude: 48.5843, longitude: 7.7412 },
+    ],
+  },
+  {
+    name: "route de Schirmeck",
+    points: [
+      { latitude: 48.5752, longitude: 7.7522 },
+      { latitude: 48.5710, longitude: 7.7440 },
+      { latitude: 48.5688, longitude: 7.7382 },
+    ],
+  },
+  {
+    name: "Rheinstraße (Kehl)",
+    points: [
+      { latitude: 48.5732, longitude: 7.8125 },
+      { latitude: 48.5758, longitude: 7.8165 },
+      { latitude: 48.5772, longitude: 7.8190 },
+    ],
+  },
+  {
+    name: "Tram D → Kehl",
+    tram: "D",
+    points: [
+      { latitude: 48.5849, longitude: 7.7487 },
+      { latitude: 48.5810, longitude: 7.7518 },
+      { latitude: 48.5775, longitude: 7.7608 },
+      { latitude: 48.5735, longitude: 7.7830 },
+      { latitude: 48.5728, longitude: 7.7985 },
+      { latitude: 48.5735, longitude: 7.8140 },
+    ],
+  },
+  {
+    name: "Tram F → Elsau",
+    tram: "F",
+    points: [
+      { latitude: 48.5812, longitude: 7.7478 },
+      { latitude: 48.5762, longitude: 7.7448 },
+      { latitude: 48.5715, longitude: 7.7402 },
+      { latitude: 48.5686, longitude: 7.7370 },
     ],
   },
   {

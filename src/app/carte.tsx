@@ -37,6 +37,14 @@ export default function CarteScreen() {
 
   const pxPerKm = ZOOM_LEVELS[zoomIndex];
 
+  const nowLabel = now
+    .toLocaleDateString("fr-FR", {
+      weekday: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+    .replace(/^(\w)/, (match) => match.toUpperCase());
+
   const layout = useMemo(() => {
     const located = clubs.filter(
       (club) => club.latitude !== null && club.longitude !== null,
@@ -140,7 +148,7 @@ export default function CarteScreen() {
         <>
           <View style={styles.toolbar}>
             <Text style={styles.toolbarText}>
-              Faites glisser pour explorer · Kehl à droite
+              {nowLabel} · couleurs en direct · faites glisser pour explorer
             </Text>
             <View style={styles.zoomRow}>
               <Pressable
@@ -172,10 +180,17 @@ export default function CarteScreen() {
                     points={street.projected
                       .map((point) => `${point.x},${point.y}`)
                       .join(" ")}
-                    stroke={street.water ? "#3a4a5e" : colors.border}
-                    strokeWidth={street.water ? 6 : 2.5}
+                    stroke={
+                      street.tram
+                        ? "#9a86f5"
+                        : street.water
+                          ? "#3a4a5e"
+                          : colors.border
+                    }
+                    strokeWidth={street.tram ? 3.5 : street.water ? 6 : 2.5}
                     fill="none"
                     strokeLinecap="round"
+                    strokeDasharray={street.tram ? "10 7" : undefined}
                   />
                 ))}
                 {layout.streets.map((street, index) =>
@@ -184,9 +199,9 @@ export default function CarteScreen() {
                       key={`street-label-${index}`}
                       x={street.projected[0].x + 8}
                       y={street.projected[0].y - 6}
-                      fill={colors.textDim}
+                      fill={street.tram ? "#9a86f5" : colors.textDim}
                       fontSize={12}
-                      opacity={0.7}
+                      opacity={0.8}
                     >
                       {street.name}
                     </SvgText>
@@ -248,6 +263,10 @@ export default function CarteScreen() {
                 Non positionnés : {missing.map((club) => club.name).join(" · ")}
               </Text>
             ) : null}
+            <Text style={styles.legend}>
+              🚋 Tram D jusqu'à Kehl (arrêt près du Journal) · Tram F jusqu'à l'Elsau
+              (Orée 85) · navette Gold Club : départ Place de l'Étoile (voir fiche)
+            </Text>
           </View>
         </>
       )}

@@ -107,8 +107,8 @@ export const strasbourgSeedV2: SeedClub[] = [
   {
     name: "Le Studio Saglio",
     address: "16 rue Saglio, 67100 Strasbourg",
-    latitude: 48.5685,
-    longitude: 7.771,
+    latitude: 48.5566,
+    longitude: 7.7402,
     openingHours: "Ven-Sam 22h-6h",
     entryPrice: null,
     beerPrice: null,

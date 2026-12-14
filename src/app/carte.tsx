@@ -20,7 +20,7 @@ const stateColors: Record<OpenState, string> = {
 
 const PAD_PX = 90;
 const KM_PER_DEG_LAT = 111;
-const ZOOM_LEVELS = [34, 52, 78, 115];
+const ZOOM_LEVELS = [41, 62, 94, 140];
 const LABEL_WIDTH = 74;
 const LABEL_ROW = 15;
 
@@ -97,7 +97,14 @@ export default function CarteScreen() {
 
     const placed: { x: number; y: number }[] = [];
     const venues = withPoints.map(({ club, point }) => {
-      const candidates = [{ dy: -13 }, { dy: 25 }, { dy: -27 }, { dy: 41 }];
+      const candidates = [
+        { dy: -13 },
+        { dy: 25 },
+        { dy: -27 },
+        { dy: 41 },
+        { dy: -43 },
+        { dy: 57 },
+      ];
       let labelDy: number | null = null;
       for (const candidate of candidates) {
         const lx = point.x;
@@ -302,10 +309,8 @@ function VenueMarker({
       <Circle
         cx={point.x}
         cy={point.y}
-        r={state === "closed" ? 4.5 : 5.5}
+        r={5}
         fill={stateColors[state]}
-        stroke={state === "open" ? "#ffffff" : "transparent"}
-        strokeWidth={1}
         onPress={onPress}
       />
       {labelDy !== null ? (

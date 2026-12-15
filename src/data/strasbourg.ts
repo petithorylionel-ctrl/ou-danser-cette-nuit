@@ -209,8 +209,8 @@ export const strasbourgSeedV3: SeedClub[] = [
   {
     name: "Le Social Bar",
     address: "69 rue du Faubourg-de-Pierre, 67000 Strasbourg",
-    latitude: 48.5858,
-    longitude: 7.7392,
+    latitude: 48.5901,
+    longitude: 7.7446,
     openingHours: "Mar-Sam 17h-1h · Lun-Dim fermé",
     entryPrice: null,
     beerPrice: 3,
@@ -356,7 +356,7 @@ export const strasbourgSeedV6: SeedClub[] = [
     name: "Le Délirium",
     address: "5 Quai de Paris, 67000 Strasbourg",
     latitude: 48.5846,
-    longitude: 7.7423,
+    longitude: 7.7421,
     openingHours:
       "Lun-Mer 17h-2h · Jeu-Sam 17h-4h (horaires variables selon sources)",
     entryPrice: null,

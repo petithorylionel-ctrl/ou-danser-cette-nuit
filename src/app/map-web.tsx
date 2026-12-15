@@ -1,5 +1,5 @@
 import L from "leaflet";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import {
   CircleMarker,
   MapContainer,
@@ -7,7 +7,6 @@ import {
   TileLayer,
   Tooltip,
   useMap,
-  useMapEvents,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -24,7 +23,9 @@ const stateColors: Record<OpenState, string> = {
 };
 
 const STRASBOURG_CENTER: [number, number] = [48.5837, 7.748];
-const LABEL_ZOOM = 15;
+const ESRI_ATTR = '&copy; <a href="https://www.esri.com/">Esri</a>, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const ESRI_DARK_BASE = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+const ESRI_DARK_LABELS = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}";
 
 const popupRow: CSSProperties = { margin: "1px 0" };
 const popupLabel: CSSProperties = { color: "#8a8a99" };
@@ -46,16 +47,6 @@ function FitBounds({ clubs, userCoords, now }: { clubs: Club[]; userCoords: Coor
   return null;
 }
 
-function ZoomWatcher({ onZoom }: { onZoom: (zoom: number) => void }) {
-  const map = useMapEvents({
-    zoomend: () => onZoom(map.getZoom()),
-  });
-  useEffect(() => {
-    onZoom(map.getZoom());
-  }, [map, onZoom]);
-  return null;
-}
-
 function priceLine(entryPrice: number | null, beerPrice: number | null): string | null {
   const parts: string[] = [];
   if (entryPrice !== null) parts.push(`entrée ${entryPrice} €`);
@@ -63,10 +54,9 @@ function priceLine(entryPrice: number | null, beerPrice: number | null): string 
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
-function VenueMarker({ club, userCoords, showLabel, now, onOpen }: {
+function VenueMarker({ club, userCoords, now, onOpen }: {
   club: Club;
   userCoords: Coords | null;
-  showLabel: boolean;
   now: Date;
   onOpen: (id: string) => void;
 }) {
@@ -91,16 +81,10 @@ function VenueMarker({ club, userCoords, showLabel, now, onOpen }: {
         fillOpacity: 1,
       }}
     >
-      {showLabel ? (
-        <Tooltip direction="top" offset={[0, -8]} opacity={1}>
-          {baseName}
-          {distance ? ` · ${distance}` : ""}
-        </Tooltip>
-      ) : (
-        <Tooltip direction="top" offset={[0, -8]}>
-          {baseName}
-        </Tooltip>
-      )}
+      <Tooltip direction="top" offset={[0, -8]} opacity={1} permanent>
+        {baseName}
+        {distance ? ` · ${distance}` : ""}
+      </Tooltip>
       <Popup>
         <div style={{ minWidth: 190, fontFamily: "Verdana, Geneva, sans-serif" }}>
           <div style={{ fontWeight: 700, marginBottom: 2 }}>
@@ -142,7 +126,6 @@ export default function RealMap({ clubs, userCoords, now, onOpenClub }: {
   now: Date;
   onOpenClub: (id: string) => void;
 }) {
-  const [zoom, setZoom] = useState(13);
   const located = clubs.filter((club) => club.latitude !== null && club.longitude !== null);
 
   return (
@@ -152,18 +135,14 @@ export default function RealMap({ clubs, userCoords, now, onOpenClub }: {
       zoomControl={true}
       style={{ height: "100%", width: "100%", background: "#14141e" }}
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-      />
-      <ZoomWatcher onZoom={setZoom} />
+      <TileLayer attribution={ESRI_ATTR} url={ESRI_DARK_BASE} maxZoom={16} />
+      <TileLayer attribution="" url={ESRI_DARK_LABELS} maxZoom={16} opacity={0.9} />
       <FitBounds clubs={located} userCoords={userCoords} now={now} />
       {located.map((club) => (
         <VenueMarker
           key={club.id}
           club={club}
           userCoords={userCoords}
-          showLabel={zoom >= LABEL_ZOOM}
           now={now}
           onOpen={onOpenClub}
         />

@@ -14,6 +14,25 @@ export default function RootLayout() {
           a, a:visited { color: ${colors.accent} !important; }
           html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
           * { overflow-wrap: anywhere; }
+          .leaflet-tooltip {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: #ffffff;
+            font-family: Verdana, Geneva, sans-serif;
+            font-size: 10.5px;
+            font-weight: 500;
+            padding: 0;
+            pointer-events: none;
+            text-shadow: -1px -1px 1px #0b0b12, 1px -1px 1px #0b0b12, -1px 1px 1px #0b0b12, 1px 1px 1px #0b0b12, 0 0 4px #0b0b12;
+          }
+          .leaflet-tooltip-top:before,
+          .leaflet-tooltip-right:before,
+          .leaflet-tooltip-bottom:before,
+          .leaflet-tooltip-left:before { display: none; }
+          .leaflet-popup-content-wrapper { border-radius: 10px; }
+          .leaflet-popup-content { margin: 10px 14px; font-family: Verdana, Geneva, sans-serif; }
+          .leaflet-popup-content a { color: ${colors.accent}; }
         `}</style>
       </Head>
       <StatusBar style="light" />

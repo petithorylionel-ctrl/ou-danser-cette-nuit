@@ -10,7 +10,7 @@ import {
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
-import { formatDistance, distanceKm, mapsUrl, type Coords } from "@/lib/geo";
+import { formatDistance, distanceKm, type Coords } from "@/lib/geo";
 import { latestClosing } from "@/lib/hours";
 import { openState, type OpenState } from "@/lib/opening";
 import type { Club } from "@/types";
@@ -81,9 +81,8 @@ function VenueMarker({ club, userCoords, now, onOpen }: {
         fillOpacity: 1,
       }}
     >
-      <Tooltip direction="top" offset={[0, -8]} opacity={1} permanent>
+      <Tooltip direction="right" offset={[10, 0]} opacity={1} permanent>
         {baseName}
-        {distance ? ` · ${distance}` : ""}
       </Tooltip>
       <Popup>
         <div style={{ minWidth: 190, fontFamily: "Verdana, Geneva, sans-serif" }}>
@@ -100,7 +99,7 @@ function VenueMarker({ club, userCoords, now, onOpen }: {
               {distance}
             </div>
           ) : null}
-          <div style={{ marginTop: 4, display: "flex", gap: 12 }}>
+          <div style={{ marginTop: 4 }}>
             <a
               href={`/club/${club.id}`}
               onClick={(event) => {
@@ -109,9 +108,6 @@ function VenueMarker({ club, userCoords, now, onOpen }: {
               }}
             >
               Voir la fiche
-            </a>
-            <a href={mapsUrl(club)} target="_blank" rel="noreferrer">
-              Itinéraire
             </a>
           </div>
         </div>

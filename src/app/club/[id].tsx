@@ -1,6 +1,5 @@
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
 import {
-  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -11,7 +10,7 @@ import {
 import { ClubMap } from "@/components/ClubMap";
 import { confirmAction } from "@/lib/confirm";
 import { useClubs } from "@/lib/clubs";
-import { distanceKm, formatDistance, mapsUrl, useUserLocation } from "@/lib/geo";
+import { distanceKm, formatDistance, useUserLocation } from "@/lib/geo";
 import { latestClosing } from "@/lib/hours";
 import { colors, radius, spacing } from "@/lib/theme";
 
@@ -61,10 +60,6 @@ export default function ClubDetailScreen() {
 
       <Section title="Adresse">
         <Text style={styles.value}>{club.address || "Non renseignée"}</Text>
-        <ActionLink
-          label="Itinéraire"
-          onPress={() => void Linking.openURL(mapsUrl(club))}
-        />
       </Section>
 
       <Section title="Horaires">
@@ -123,14 +118,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <Text style={styles.sectionTitle}>{title}</Text>
       {children}
     </View>
-  );
-}
-
-function ActionLink({ label, onPress }: { label: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} hitSlop={8}>
-      <Text style={styles.actionLink}>{label}</Text>
-    </Pressable>
   );
 }
 

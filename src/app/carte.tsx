@@ -24,13 +24,15 @@ const ZOOM_LEVELS = [41, 62, 94, 140];
 const LABEL_WIDTH = 74;
 const LABEL_ROW = 15;
 const MAP_FONT = "Verdana, Geneva, sans-serif" as const;
+const labelOutline = (width: number) =>
+  ({ stroke: colors.background, strokeWidth: width, paintOrder: "stroke" }) as object;
 
 const shortNames: Record<string, string> = {};
 
 export default function CarteScreen() {
   const { clubs, loading } = useClubs();
   const { coords, permission } = useUserLocation();
-  const [zoomIndex, setZoomIndex] = useState(2);
+  const [zoomIndex, setZoomIndex] = useState(3);
   const [now, setNow] = useState(() => new Date());
   const router = useRouter();
 
@@ -253,6 +255,7 @@ export default function CarteScreen() {
                       fontSize={10.5}
                       opacity={0.8}
                       fontFamily={MAP_FONT}
+                      {...labelOutline(2.5)}
                     >
                       {street.name}
                     </SvgText>
@@ -371,6 +374,7 @@ function VenueMarker({
           fontWeight={state === "open" ? "700" : "500"}
           textAnchor="middle"
           fontFamily={MAP_FONT}
+          {...labelOutline(3.5)}
           onPress={onPress}
         >
           {label}
@@ -384,6 +388,7 @@ function VenueMarker({
           fontSize={9.5}
           textAnchor="middle"
           fontFamily={MAP_FONT}
+          {...labelOutline(3)}
           onPress={onPress}
         >
           {distance}

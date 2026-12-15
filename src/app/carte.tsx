@@ -63,7 +63,7 @@ export default function CarteScreen() {
         <>
           <View style={styles.toolbar}>
             <Text style={styles.toolbarText}>
-              {nowLabel} · les noms apparaissent en zoomant · touchez un point pour la fiche
+              {nowLabel} · Kehl : glissez vers l&apos;est · touchez un point pour la fiche
             </Text>
           </View>
           <View style={styles.mapArea}>

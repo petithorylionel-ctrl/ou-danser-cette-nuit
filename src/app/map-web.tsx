@@ -33,10 +33,23 @@ const popupLabel: CSSProperties = { color: "#8a8a99" };
 function FitBounds({ clubs, userCoords, now }: { clubs: Club[]; userCoords: Coords | null; now: Date }) {
   const map = useMap();
   useEffect(() => {
-    const points = clubs
-      .filter((club) => club.latitude !== null && club.longitude !== null)
-      .map((club) => [club.latitude as number, club.longitude as number] as [number, number]);
-    if (userCoords) points.push([userCoords.latitude, userCoords.longitude]);
+    const located = clubs.filter(
+      (club) => club.latitude !== null && club.longitude !== null,
+    );
+    const central = located.filter((club) => (club.longitude as number) < 7.79);
+    const visible = central.length > 0 ? central : located;
+    const points = visible.map(
+      (club) => [club.latitude as number, club.longitude as number] as [number, number],
+    );
+    if (
+      userCoords &&
+      userCoords.longitude < 7.79 &&
+      visible.some((club) => (club.longitude as number) >= 7.79)
+    ) {
+      points.push([userCoords.latitude, userCoords.longitude]);
+    } else if (userCoords && central.length === 0) {
+      points.push([userCoords.latitude, userCoords.longitude]);
+    }
     if (points.length === 0) return;
     const bounds = points.reduce(
       (acc, point) => acc.extend(point),

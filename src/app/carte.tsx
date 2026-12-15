@@ -1,9 +1,9 @@
 import { useRouter, Stack } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import Svg, { Circle, Polyline, Text as SvgText } from "react-native-svg";
+import Svg, { Circle, Polygon, Polyline, Text as SvgText } from "react-native-svg";
 
-import { strasbourgStreets } from "@/data/streets";
+import { mapLabels, strasbourgAreas, strasbourgStreets } from "@/data/streets";
 import { useClubs } from "@/lib/clubs";
 import { distanceKm, formatDistance, useUserLocation } from "@/lib/geo";
 import { latestClosing } from "@/lib/hours";
@@ -127,6 +127,14 @@ export default function CarteScreen() {
       height,
       userPoint,
       venues,
+      areas: strasbourgAreas.map((area) => ({
+        ...area,
+        projected: area.points.map((point) => project(point.latitude, point.longitude)),
+      })),
+      labels: mapLabels.map((label) => ({
+        ...label,
+        point: project(label.latitude, label.longitude),
+      })),
       streets: strasbourgStreets.map((street) => ({
         ...street,
         projected: street.points.map((point) => project(point.latitude, point.longitude)),
@@ -178,25 +186,59 @@ export default function CarteScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <ScrollView showsVerticalScrollIndicator={false}>
               <Svg width={layout.width} height={layout.height} style={styles.svg}>
-                {layout.streets.map((street, index) => (
-                  <Polyline
-                    key={`street-${index}`}
-                    points={street.projected
+                {layout.areas.map((area, index) => (
+                  <Polygon
+                    key={`area-${index}`}
+                    points={area.projected
                       .map((point) => `${point.x},${point.y}`)
                       .join(" ")}
-                    stroke={
-                      street.tram
-                        ? "#9a86f5"
-                        : street.water
-                          ? "#3a4a5e"
-                          : colors.border
-                    }
-                    strokeWidth={street.tram ? 3 : street.water ? 5 : 2}
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeDasharray={street.tram ? "10 7" : undefined}
+                    fill="#15151f"
+                    stroke="#23232f"
+                    strokeWidth={1}
                   />
                 ))}
+                {layout.streets.map((street, index) =>
+                  street.water ? (
+                    <Polyline
+                      key={`water-${index}`}
+                      points={street.projected
+                        .map((point) => `${point.x},${point.y}`)
+                        .join(" ")}
+                      stroke="#31415a"
+                      strokeWidth={(street.width ?? 5) * (pxPerKm / 94)}
+                      fill="none"
+                      strokeLinecap="round"
+                    />
+                  ) : null,
+                )}
+                {layout.labels.map((label, index) => (
+                  <SvgText
+                    key={`label-${index}`}
+                    x={label.point.x}
+                    y={label.point.y}
+                    fill={colors.textDim}
+                    fontSize={10.5}
+                    opacity={0.45}
+                    textAnchor="middle"
+                  >
+                    {label.text}
+                  </SvgText>
+                ))}
+                {layout.streets.map((street, index) =>
+                  !street.water ? (
+                    <Polyline
+                      key={`street-${index}`}
+                      points={street.projected
+                        .map((point) => `${point.x},${point.y}`)
+                        .join(" ")}
+                      stroke={street.tram ? "#9a86f5" : colors.border}
+                      strokeWidth={street.tram ? 3 : 2}
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeDasharray={street.tram ? "10 7" : undefined}
+                    />
+                  ) : null,
+                )}
                 {layout.streets.map((street, index) =>
                   street.name && street.projected[0] ? (
                     <SvgText

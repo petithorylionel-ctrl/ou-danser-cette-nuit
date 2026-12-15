@@ -1,6 +1,14 @@
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { useRouter, Stack } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+  type GestureResponderEvent,
+  type ViewStyle,
+} from "react-native";
 import Svg, { Circle, Polygon, Polyline, Text as SvgText } from "react-native-svg";
 
 import { mapLabels, strasbourgAreas, strasbourgStreets } from "@/data/streets";
@@ -20,7 +28,9 @@ const stateColors: Record<OpenState, string> = {
 
 const PAD_PX = 90;
 const KM_PER_DEG_LAT = 111;
-const ZOOM_LEVELS = [41, 62, 94, 140];
+const ZOOM_DEFAULT = 140;
+const ZOOM_MIN = 60;
+const ZOOM_MAX = 240;
 const LABEL_WIDTH = 74;
 const LABEL_ROW = 15;
 const MAP_FONT = "Verdana, Geneva, sans-serif" as const;
@@ -29,10 +39,35 @@ const labelOutline = (width: number) =>
 
 const shortNames: Record<string, string> = {};
 
+type NativeTouch = { clientX: number; clientY: number };
+type Offset = { x: number; y: number };
+
+const touchDistance = (touches: NativeTouch[]): number =>
+  Math.hypot(
+    touches[0].clientX - touches[1].clientX,
+    touches[0].clientY - touches[1].clientY,
+  );
+
+const touchesOf = (event: GestureResponderEvent): NativeTouch[] =>
+  (event as unknown as { touches: NativeTouch[] }).touches;
+
 export default function CarteScreen() {
   const { clubs, loading } = useClubs();
   const { coords, permission } = useUserLocation();
-  const [zoomIndex, setZoomIndex] = useState(3);
+  const screen = useWindowDimensions();
+  const mapHeight = Math.max(240, screen.height - 260);
+  const [zoom, setZoom] = useState(ZOOM_DEFAULT);
+  const zoomRef = useRef(ZOOM_DEFAULT);
+  const [offset, setOffset] = useState<Offset | null>(null);
+  const offsetRef = useRef<Offset | null>(null);
+  const gesture = useRef<{ mode: "none" | "pan" | "pinch"; x: number; y: number; dist: number }>({
+    mode: "none",
+    x: 0,
+    y: 0,
+    dist: 0,
+  });
+  const mapRef = useRef<ComponentRef<typeof View> | null>(null);
+  const originRef = useRef({ left: 0, top: 0 });
   const [now, setNow] = useState(() => new Date());
   const router = useRouter();
 
@@ -41,7 +76,7 @@ export default function CarteScreen() {
     return () => clearInterval(id);
   }, []);
 
-  const pxPerKm = ZOOM_LEVELS[zoomIndex];
+  const pxPerKm = zoom;
 
   const nowLabel = now
     .toLocaleDateString("fr-FR", {
@@ -127,9 +162,18 @@ export default function CarteScreen() {
       return { club, point, labelDy };
     });
 
+    const center =
+      withPoints.length > 0
+        ? {
+            x: withPoints.reduce((sum, item) => sum + item.point.x, 0) / withPoints.length,
+            y: withPoints.reduce((sum, item) => sum + item.point.y, 0) / withPoints.length,
+          }
+        : { x: width / 2, y: height / 2 };
+
     return {
       width,
       height,
+      center,
       userPoint,
       venues,
       areas: strasbourgAreas.map((area) => ({
@@ -151,6 +195,97 @@ export default function CarteScreen() {
     (club) => club.latitude === null || club.longitude === null,
   );
 
+  const clampOffset = (o: Offset): Offset => {
+    if (!layout) return o;
+    return {
+      x: Math.min(0, Math.max(screen.width - layout.width, o.x)),
+      y: Math.min(0, Math.max(mapHeight - layout.height, o.y)),
+    };
+  };
+
+  const initialOffset: Offset = layout
+    ? clampOffset({
+        x: screen.width / 2 - layout.center.x,
+        y: mapHeight / 2 - layout.center.y,
+      })
+    : { x: 0, y: 0 };
+  const viewOffset = offset ?? initialOffset;
+
+  const updateOffset = (o: Offset) => {
+    const clamped = clampOffset(o);
+    offsetRef.current = clamped;
+    setOffset(clamped);
+  };
+
+  const applyZoom = (nextRaw: number, anchor: Offset | null) => {
+    const next = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, nextRaw));
+    const current = zoomRef.current;
+    const base = offsetRef.current ?? initialOffset;
+    const a = anchor ?? { x: screen.width / 2, y: mapHeight / 2 };
+    if (!layout) {
+      zoomRef.current = next;
+      setZoom(next);
+      return;
+    }
+    updateOffset({
+      x: a.x - ((a.x - base.x) * next) / current,
+      y: a.y - ((a.y - base.y) * next) / current,
+    });
+    zoomRef.current = next;
+    setZoom(next);
+  };
+
+  const captureOrigin = () => {
+    const node = mapRef.current as unknown as {
+      getBoundingClientRect?: () => { left: number; top: number };
+    } | null;
+    const rect = node?.getBoundingClientRect?.();
+    if (rect) originRef.current = { left: rect.left, top: rect.top };
+  };
+
+  const handleTouchStart = (event: GestureResponderEvent) => {
+    const touches = touchesOf(event);
+    if (touches.length === 0) return;
+    captureOrigin();
+    if (offsetRef.current === null) updateOffset(initialOffset);
+    if (touches.length >= 2) {
+      gesture.current = { mode: "pinch", x: 0, y: 0, dist: touchDistance(touches) };
+    } else {
+      gesture.current = { mode: "pan", x: touches[0].clientX, y: touches[0].clientY, dist: 0 };
+    }
+  };
+
+  const handleTouchMove = (event: GestureResponderEvent) => {
+    const touches = touchesOf(event);
+    const g = gesture.current;
+    if (touches.length >= 2) {
+      const dist = touchDistance(touches);
+      if (g.mode === "pinch" && g.dist > 0 && dist > 0) {
+        applyZoom((zoomRef.current * dist) / g.dist, {
+          x: (touches[0].clientX + touches[1].clientX) / 2 - originRef.current.left,
+          y: (touches[0].clientY + touches[1].clientY) / 2 - originRef.current.top,
+        });
+      }
+      g.dist = dist;
+    } else if (touches.length === 1 && g.mode === "pan") {
+      const dx = touches[0].clientX - g.x;
+      const dy = touches[0].clientY - g.y;
+      g.x = touches[0].clientX;
+      g.y = touches[0].clientY;
+      const base = offsetRef.current ?? initialOffset;
+      updateOffset({ x: base.x + dx, y: base.y + dy });
+    }
+  };
+
+  const handleTouchEnd = (event: GestureResponderEvent) => {
+    const touches = touchesOf(event);
+    if (touches.length === 0) {
+      gesture.current = { mode: "none", x: 0, y: 0, dist: 0 };
+    } else if (touches.length === 1) {
+      gesture.current = { mode: "pan", x: touches[0].clientX, y: touches[0].clientY, dist: 0 };
+    }
+  };
+
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ title: "Carte des lieux" }} />
@@ -165,141 +300,149 @@ export default function CarteScreen() {
         <>
           <View style={styles.toolbar}>
             <Text style={styles.toolbarText}>
-              {nowLabel} · couleurs en direct · faites glisser pour explorer
+              {nowLabel} · glissez pour déplacer · pincez pour zoomer
             </Text>
             <View style={styles.zoomRow}>
               <Pressable
-                style={[styles.zoomButton, zoomIndex === 0 && styles.zoomDisabled]}
-                onPress={() => setZoomIndex((index) => Math.max(0, index - 1))}
+                style={[styles.zoomButton, zoom <= ZOOM_MIN && styles.zoomDisabled]}
+                onPress={() => applyZoom(zoomRef.current / 1.35, null)}
               >
                 <Text style={styles.zoomText}>−</Text>
               </Pressable>
               <Pressable
-                style={[
-                  styles.zoomButton,
-                  zoomIndex === ZOOM_LEVELS.length - 1 && styles.zoomDisabled,
-                ]}
-                onPress={() =>
-                  setZoomIndex((index) => Math.min(ZOOM_LEVELS.length - 1, index + 1))
-                }
+                style={[styles.zoomButton, zoom >= ZOOM_MAX && styles.zoomDisabled]}
+                onPress={() => applyZoom(zoomRef.current * 1.35, null)}
               >
                 <Text style={styles.zoomText}>+</Text>
               </Pressable>
             </View>
           </View>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <ScrollView showsVerticalScrollIndicator={false}>
-              <Svg width={layout.width} height={layout.height} style={styles.svg}>
-                {layout.areas.map((area, index) => (
-                  <Polygon
-                    key={`area-${index}`}
-                    points={area.projected
+          <View
+            ref={mapRef}
+            style={[styles.mapArea, mapGestureStyle]}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
+            <Svg
+              width={layout.width}
+              height={layout.height}
+              style={[
+                styles.svg,
+                {
+                  transform: [{ translateX: viewOffset.x }, { translateY: viewOffset.y }],
+                },
+              ]}
+            >
+              {layout.areas.map((area, index) => (
+                <Polygon
+                  key={`area-${index}`}
+                  points={area.projected
+                    .map((point) => `${point.x},${point.y}`)
+                    .join(" ")}
+                  fill="#15151f"
+                  stroke="#23232f"
+                  strokeWidth={1}
+                />
+              ))}
+              {layout.streets.map((street, index) =>
+                street.water ? (
+                  <Polyline
+                    key={`water-${index}`}
+                    points={street.projected
                       .map((point) => `${point.x},${point.y}`)
                       .join(" ")}
-                    fill="#15151f"
-                    stroke="#23232f"
-                    strokeWidth={1}
+                    stroke="#31415a"
+                    strokeWidth={(street.width ?? 5) * (pxPerKm / 94)}
+                    fill="none"
+                    strokeLinecap="round"
                   />
-                ))}
-                {layout.streets.map((street, index) =>
-                  street.water ? (
-                    <Polyline
-                      key={`water-${index}`}
-                      points={street.projected
-                        .map((point) => `${point.x},${point.y}`)
-                        .join(" ")}
-                      stroke="#31415a"
-                      strokeWidth={(street.width ?? 5) * (pxPerKm / 94)}
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  ) : null,
-                )}
-                {layout.labels.map((label, index) => (
+                ) : null,
+              )}
+              {layout.labels.map((label, index) => (
+                <SvgText
+                  key={`label-${index}`}
+                  x={label.point.x}
+                  y={label.point.y}
+                  fill={colors.textDim}
+                  fontSize={10.5}
+                  opacity={0.45}
+                  textAnchor="middle"
+                  fontFamily={MAP_FONT}
+                >
+                  {label.text}
+                </SvgText>
+              ))}
+              {layout.streets.map((street, index) =>
+                !street.water ? (
+                  <Polyline
+                    key={`street-${index}`}
+                    points={street.projected
+                      .map((point) => `${point.x},${point.y}`)
+                      .join(" ")}
+                    stroke={street.tram ? "#9a86f5" : colors.border}
+                    strokeWidth={street.tram ? 3 : 2}
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeDasharray={street.tram ? "10 7" : undefined}
+                  />
+                ) : null,
+              )}
+              {layout.streets.map((street, index) =>
+                street.name && street.projected[0] ? (
                   <SvgText
-                    key={`label-${index}`}
-                    x={label.point.x}
-                    y={label.point.y}
-                    fill={colors.textDim}
+                    key={`street-label-${index}`}
+                    x={street.projected[0].x + 8}
+                    y={street.projected[0].y - 6}
+                    fill={street.tram ? "#9a86f5" : colors.textDim}
                     fontSize={10.5}
-                    opacity={0.45}
+                    opacity={0.8}
+                    fontFamily={MAP_FONT}
+                    {...labelOutline(2.5)}
+                  >
+                    {street.name}
+                  </SvgText>
+                ) : null,
+              )}
+              {layout.userPoint ? (
+                <>
+                  <Circle
+                    cx={layout.userPoint.x}
+                    cy={layout.userPoint.y}
+                    r={7}
+                    fill="transparent"
+                    stroke="#4ecdc4"
+                    strokeWidth={2.5}
+                  />
+                  <SvgText
+                    x={layout.userPoint.x}
+                    y={layout.userPoint.y + 22}
+                    fill="#4ecdc4"
+                    fontSize={11}
+                    fontWeight="700"
                     textAnchor="middle"
                     fontFamily={MAP_FONT}
                   >
-                    {label.text}
+                    Vous
                   </SvgText>
-                ))}
-                {layout.streets.map((street, index) =>
-                  !street.water ? (
-                    <Polyline
-                      key={`street-${index}`}
-                      points={street.projected
-                        .map((point) => `${point.x},${point.y}`)
-                        .join(" ")}
-                      stroke={street.tram ? "#9a86f5" : colors.border}
-                      strokeWidth={street.tram ? 3 : 2}
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeDasharray={street.tram ? "10 7" : undefined}
-                    />
-                  ) : null,
-                )}
-                {layout.streets.map((street, index) =>
-                  street.name && street.projected[0] ? (
-                    <SvgText
-                      key={`street-label-${index}`}
-                      x={street.projected[0].x + 8}
-                      y={street.projected[0].y - 6}
-                      fill={street.tram ? "#9a86f5" : colors.textDim}
-                      fontSize={10.5}
-                      opacity={0.8}
-                      fontFamily={MAP_FONT}
-                      {...labelOutline(2.5)}
-                    >
-                      {street.name}
-                    </SvgText>
-                  ) : null,
-                )}
-                {layout.userPoint ? (
-                  <>
-                    <Circle
-                      cx={layout.userPoint.x}
-                      cy={layout.userPoint.y}
-                      r={7}
-                      fill="transparent"
-                      stroke="#4ecdc4"
-                      strokeWidth={2.5}
-                    />
-                    <SvgText
-                      x={layout.userPoint.x}
-                      y={layout.userPoint.y + 22}
-                      fill="#4ecdc4"
-                      fontSize={11}
-                      fontWeight="700"
-                      textAnchor="middle"
-                      fontFamily={MAP_FONT}
-                    >
-                      Vous
-                    </SvgText>
-                  </>
-                ) : null}
-                {layout.venues.map(({ club, point, labelDy }) => (
-                  <VenueMarker
-                    key={club.id}
-                    club={club}
-                    point={point}
-                    labelDy={labelDy}
-                    userCoords={coords}
-                    now={now}
-                    onPress={() =>
-                      router.push({ pathname: "/club/[id]", params: { id: club.id } })
-                    }
-                  />
-                ))}
-              </Svg>
-            </ScrollView>
-          </ScrollView>
+                </>
+              ) : null}
+              {layout.venues.map(({ club, point, labelDy }) => (
+                <VenueMarker
+                  key={club.id}
+                  club={club}
+                  point={point}
+                  labelDy={labelDy}
+                  userCoords={coords}
+                  now={now}
+                  onPress={() =>
+                    router.push({ pathname: "/club/[id]", params: { id: club.id } })
+                  }
+                />
+              ))}
+            </Svg>
+          </View>
 
           <View style={styles.footer}>
             <Text style={styles.legend}>
@@ -358,6 +501,7 @@ function VenueMarker({
 
   return (
     <>
+      <Circle cx={point.x} cy={point.y} r={14} fill="transparent" onPress={onPress} />
       <Circle
         cx={point.x}
         cy={point.y}
@@ -371,7 +515,7 @@ function VenueMarker({
           y={point.y + labelDy}
           fill={colors.text}
           fontSize={11}
-          fontWeight={state === "open" ? "700" : "500"}
+          fontWeight="500"
           textAnchor="middle"
           fontFamily={MAP_FONT}
           {...labelOutline(3.5)}
@@ -398,6 +542,8 @@ function VenueMarker({
   );
 }
 
+const mapGestureStyle = { touchAction: "none" } as unknown as ViewStyle;
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -415,12 +561,12 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: spacing.m,
     paddingVertical: spacing.s,
-    gap: spacing.m,
   },
   toolbarText: {
     color: colors.textDim,
-    fontSize: 12,
-    flexShrink: 1,
+    fontSize: 11.5,
+    flex: 1,
+    lineHeight: 15,
   },
   zoomRow: {
     flexDirection: "row",
@@ -429,33 +575,38 @@ const styles = StyleSheet.create({
   zoomButton: {
     width: 40,
     height: 40,
-    borderRadius: radius.s,
+    borderRadius: radius.m,
     borderWidth: 1,
-    borderColor: colors.accent,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: colors.card,
   },
   zoomDisabled: {
-    borderColor: colors.border,
-    opacity: 0.4,
+    opacity: 0.35,
   },
   zoomText: {
-    color: colors.accent,
+    color: colors.text,
     fontSize: 22,
     fontWeight: "700",
     lineHeight: 26,
   },
+  mapArea: {
+    flex: 1,
+    overflow: "hidden",
+  },
   svg: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.background,
   },
   footer: {
-    padding: spacing.m,
-    gap: spacing.xs,
+    paddingHorizontal: spacing.m,
+    paddingTop: spacing.s,
+    paddingBottom: spacing.m,
+    gap: 4,
   },
   legend: {
     color: colors.textDim,
     fontSize: 12,
-    lineHeight: 18,
+    lineHeight: 17,
   },
 });

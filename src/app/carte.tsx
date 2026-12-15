@@ -25,9 +25,7 @@ const LABEL_WIDTH = 74;
 const LABEL_ROW = 15;
 const MAP_FONT = "Verdana, Geneva, sans-serif" as const;
 
-const shortNames: Record<string, string> = {
-  "The Drunky Stork Social Club": "Social Club",
-};
+const shortNames: Record<string, string> = {};
 
 export default function CarteScreen() {
   const { clubs, loading } = useClubs();

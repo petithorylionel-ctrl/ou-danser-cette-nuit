@@ -92,9 +92,9 @@ export const strasbourgSeedV2: SeedClub[] = [
   },
   {
     name: "Le Karmen Camina",
-    address: "4 cour des Cigarières, 67000 Strasbourg",
-    latitude: 48.5827,
-    longitude: 7.7653,
+    address: "4 cour des Cigarières (Manufacture des Tabacs), 67000 Strasbourg",
+    latitude: 48.5809,
+    longitude: 7.7583,
     openingHours: "Soirées Klub : Jeu 23h-2h30 · Ven 23h-4h · Sam 23h-6h30",
     entryPrice: 13,
     beerPrice: null,
@@ -466,5 +466,23 @@ export const strasbourgSeedV8: SeedClub[] = [
     website: "https://strasbourgfestival.com/",
     notes:
       "Bar mythique de la rue Sainte-Catherine depuis 1989, au cœur du quartier des bars de la Krutenau : cocktails originaux, planches charcuterie-fromage, before puis soirée. L'équipe (bar et videur) est saluée comme respectueuse par les habitués",
+  },
+];
+
+export const strasbourgSeedV9: SeedClub[] = [
+  {
+    name: "Le Molodoï",
+    address: "19 rue du Ban de la Roche, 67000 Strasbourg",
+    latitude: 48.5756,
+    longitude: 7.7293,
+    openingHours:
+      "Soirées et concerts : ouverture dès 20h, généralement jusqu'à 2h (horaires variables selon événements)",
+    entryPrice: 6,
+    beerPrice: null,
+    restrictions: [],
+    phone: "03 88 22 10 07",
+    website: "https://www.molodoi.net",
+    notes:
+      "Lieu emblématique autogéré depuis 1994, au cœur du complexe de la Laiterie : concerts rock, punk, metal, dub et soirées électro, théâtre, débats. Bar pas cher, PAF entre 5 et 8 € maximum, soirées ouvertes à toutes et tous sans discrimination. Programme sur molodoi.net",
   },
 ];

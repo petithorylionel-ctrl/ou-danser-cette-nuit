@@ -61,6 +61,13 @@ export function formatDistance(km: number | null): string {
 }
 
 export function mapsUrl(club: { name: string; address: string; latitude: number | null; longitude: number | null }): string {
+  if (Platform.OS === "web") {
+    const query =
+      club.latitude !== null && club.longitude !== null
+        ? `${club.latitude},${club.longitude}`
+        : `${club.name} ${club.address}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
   if (club.latitude !== null && club.longitude !== null) {
     const scheme = Platform.OS === "ios" ? "maps" : "geo";
     const url =

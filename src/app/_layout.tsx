@@ -10,7 +10,11 @@ export default function RootLayout() {
       <Head>
         <meta name="theme-color" content={colors.background} />
         <meta name="color-scheme" content="dark" />
-        <style>{`a, a:visited { color: ${colors.accent} !important; }`}</style>
+        <style>{`
+          a, a:visited { color: ${colors.accent} !important; }
+          html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+          * { overflow-wrap: anywhere; }
+        `}</style>
       </Head>
       <StatusBar style="light" />
       <Stack

@@ -23,6 +23,11 @@ const KM_PER_DEG_LAT = 111;
 const ZOOM_LEVELS = [41, 62, 94, 140];
 const LABEL_WIDTH = 74;
 const LABEL_ROW = 15;
+const MAP_FONT = "Verdana, Geneva, sans-serif" as const;
+
+const shortNames: Record<string, string> = {
+  "The Drunky Stork Social Club": "Social Club",
+};
 
 export default function CarteScreen() {
   const { clubs, loading } = useClubs();
@@ -220,6 +225,7 @@ export default function CarteScreen() {
                     fontSize={10.5}
                     opacity={0.45}
                     textAnchor="middle"
+                    fontFamily={MAP_FONT}
                   >
                     {label.text}
                   </SvgText>
@@ -248,6 +254,7 @@ export default function CarteScreen() {
                       fill={street.tram ? "#9a86f5" : colors.textDim}
                       fontSize={10.5}
                       opacity={0.8}
+                      fontFamily={MAP_FONT}
                     >
                       {street.name}
                     </SvgText>
@@ -270,6 +277,7 @@ export default function CarteScreen() {
                       fontSize={11}
                       fontWeight="700"
                       textAnchor="middle"
+                      fontFamily={MAP_FONT}
                     >
                       Vous
                     </SvgText>
@@ -344,7 +352,8 @@ function VenueMarker({
           distanceKm(userCoords, { latitude: club.latitude, longitude: club.longitude }),
         )
       : null;
-  const label = late ? `🌙 ${club.name}` : club.name;
+  const baseName = shortNames[club.name] ?? club.name;
+  const label = late ? `🌙 ${baseName}` : baseName;
 
   return (
     <>
@@ -359,10 +368,11 @@ function VenueMarker({
         <SvgText
           x={point.x}
           y={point.y + labelDy}
-          fill={state === "open" ? colors.text : colors.textDim}
+          fill={colors.text}
           fontSize={11}
           fontWeight={state === "open" ? "700" : "500"}
           textAnchor="middle"
+          fontFamily={MAP_FONT}
           onPress={onPress}
         >
           {label}
@@ -372,9 +382,10 @@ function VenueMarker({
         <SvgText
           x={point.x}
           y={point.y + labelDy + 13}
-          fill={colors.textDim}
+          fill="#b9b9c9"
           fontSize={9.5}
           textAnchor="middle"
+          fontFamily={MAP_FONT}
           onPress={onPress}
         >
           {distance}

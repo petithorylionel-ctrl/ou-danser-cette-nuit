@@ -1,7 +1,7 @@
 // Service worker « Où danser cette nuit ? »
 // Garde l'application utilisable hors connexion (liste, fiches, feu tricolore).
 // La carte réelle reste en ligne car ses fonds viennent de serveurs externes.
-const CACHE = "odcn-v1";
+const CACHE = "odcn-v2";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

@@ -1,15 +1,25 @@
 import Head from "expo-router/head";
+import { useEffect } from "react";
+import { Platform } from "react-native";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ClubsProvider } from "@/lib/clubs";
 import { colors } from "@/lib/theme";
 
 export default function RootLayout() {
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
+
   return (
     <ClubsProvider>
       <Head>
         <meta name="theme-color" content={colors.background} />
         <meta name="color-scheme" content="dark" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <style>{`
           a, a:visited { color: ${colors.accent} !important; }
           html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

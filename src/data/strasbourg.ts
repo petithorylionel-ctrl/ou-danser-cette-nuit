@@ -318,9 +318,9 @@ export const strasbourgSeedV5: SeedClub[] = [
   },
   {
     name: "Le Rafiot",
-    address: "Quai des Pêcheurs, 67000 Strasbourg",
-    latitude: 48.5807,
-    longitude: 7.7625,
+    address: "Quai des Pêcheurs (péniche, près du pont du Théâtre), 67000 Strasbourg",
+    latitude: 48.5834,
+    longitude: 7.7580,
     openingHours:
       "Tous les jours 11h-1h30 · Le Rafiot Club : Jeu-Sam 22h-4h (et veilles de férié)",
     entryPrice: null,

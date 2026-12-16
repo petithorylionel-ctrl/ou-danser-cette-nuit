@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentType } from "react";
+import { useEffect, useState, useSyncExternalStore, type ComponentType } from "react";
 import { useRouter, Stack } from "expo-router";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
@@ -16,9 +16,9 @@ type RealMapProps = {
 };
 
 const RealMap: ComponentType<RealMapProps> | null =
-  Platform.OS === "web"
+  Platform.OS === "web" && typeof window !== "undefined"
     ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-      (require("./map-web").default as ComponentType<RealMapProps>)
+      (require("@/components/map-web").default as ComponentType<RealMapProps>)
     : null;
 
 const stateColors: Record<OpenState, string> = {
@@ -33,6 +33,13 @@ export default function CarteScreen() {
   const { coords, permission } = useUserLocation();
   const [now, setNow] = useState(() => new Date());
   const router = useRouter();
+  // Faux pendant le rendu serveur, vrai dès que le navigateur exécute l'app :
+  // évite de charger Leaflet pendant la pré-génération statique.
+  const mapMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60000);
@@ -54,7 +61,7 @@ export default function CarteScreen() {
       <Stack.Screen options={{ title: "Carte des lieux" }} />
       {loading ? (
         <Text style={styles.placeholder}>Chargement…</Text>
-      ) : !RealMap || clubs.length === 0 ? (
+      ) : !RealMap || !mapMounted || clubs.length === 0 ? (
         <Text style={styles.placeholder}>
           Aucun lieu pour l&apos;instant.{"\n"}
           Rechargez les lots depuis l&apos;écran Importer.

@@ -2,6 +2,7 @@ import { useRouter, Stack } from "expo-router";
 import { useState } from "react";
 import {
   KeyboardAvoidingView,
+  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -166,6 +167,17 @@ export default function ImportScreen() {
             </Text>
           </Pressable>
         ))}
+        <Pressable
+          onPress={() =>
+            void Linking.openURL(
+              "https://ou-danser-cette-nuit.vercel.app/questionnaire.html",
+            )
+          }
+        >
+          <Text style={styles.backLink}>
+            📝 Questionnaire papier à imprimer pour les lieux
+          </Text>
+        </Pressable>
         {clubs.length > 0 ? (
           <Pressable
             style={[styles.dangerButton, busy && styles.buttonDisabled]}

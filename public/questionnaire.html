@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Questionnaire de terrain — Où danser cette nuit ?</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Verdana, Geneva, sans-serif;
+    color: #111;
+    margin: 0;
+    padding: 16px;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  header { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #e94560; padding-bottom: 8px; margin-bottom: 10px; }
+  header img { width: 56px; height: 56px; border-radius: 12px; }
+  h1 { font-size: 15pt; margin: 0; }
+  .sous { color: #555; font-size: 8.5pt; margin-top: 2px; }
+  h2 { font-size: 10.5pt; margin: 12px 0 4px; padding: 3px 8px; background: #14141e; color: #fff; border-radius: 4px; }
+  .ligne { border-bottom: 1px solid #999; height: 20px; margin: 4px 0 8px; }
+  .deux { display: flex; gap: 14px; }
+  .deux > div { flex: 1; }
+  .cases { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 8px; }
+  .case { white-space: nowrap; }
+  .case::before { content: "\2610\00a0"; font-size: 12pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.5pt; }
+  th, td { border: 1px solid #999; padding: 4px 6px; text-align: left; }
+  th { background: #eee; font-weight: 700; }
+  td.j { width: 74px; font-weight: 700; }
+  td.b { width: 130px; }
+  .petit { color: #555; font-size: 8pt; margin-top: 2px; }
+  footer { margin-top: 12px; border-top: 3px solid #e94560; padding-top: 6px; font-size: 9pt; color: #444; }
+  .fort { font-weight: 700; }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="/icone-grise-192.png" alt="Logo" />
+  <div>
+    <h1>Où danser cette nuit ? — Fiche de terrain</h1>
+    <div class="sous">ou-danser-cette-nuit.vercel.app · l'application des nuits de Strasbourg et Kehl · à compléter par une personne du lieu</div>
+  </div>
+</header>
+
+<h2>1 — Le lieu</h2>
+<div class="deux">
+  <div>Nom du lieu<div class="ligne"></div></div>
+  <div>Téléphone<div class="ligne"></div></div>
+</div>
+Adresse exacte (n°, rue, code postal)<div class="ligne"></div>
+Repères pour la carte (à côté de…, face à…, tram/arrêt…)<div class="ligne"></div>
+<div class="cases">
+  <span class="case">Discothèque</span>
+  <span class="case">Bar-club</span>
+  <span class="case">Péniche</span>
+  <span class="case">Lieu culturel</span>
+  <span class="case">Bar-café qui danse</span>
+  <span class="case">Autre : ………………</span>
+</div>
+
+<h2>2 — Horaires (bar et piste de danse)</h2>
+<table>
+  <tr><th>Jour</th><th>Bar</th><th>Piste / club</th><th>Particularité</th></tr>
+  <tr><td class="j">Lundi</td><td></td><td></td><td></td></tr>
+  <tr><td class="j">Mardi</td><td></td><td></td><td></td></tr>
+  <tr><td class="j">Mercredi</td><td></td><td></td><td></td></tr>
+  <tr><td class="j">Jeudi</td><td></td><td></td><td></td></tr>
+  <tr><td class="j">Vendredi</td><td></td><td></td><td></td></tr>
+  <tr><td class="j">Samedi</td><td></td><td></td><td></td></tr>
+  <tr><td class="j">Dimanche</td><td></td><td></td><td></td></tr>
+</table>
+<div class="petit">Ex : bar 18h-1h · piste 23h-4h · « fermé sauf événement » compte aussi.</div>
+
+<h2>3 — Prix</h2>
+<div class="deux">
+  <div>Entrée / PAF (préciser avant / après minuit)<div class="ligne"></div></div>
+  <div>Pinte de bière<div class="ligne"></div></div>
+</div>
+<div class="deux">
+  <div>Soft / cocktail (facultatif)<div class="ligne"></div></div>
+  <div>Happy hour (jours et heures)<div class="ligne"></div></div>
+</div>
+
+<h2>4 — Conditions d'entrée</h2>
+<div class="cases">
+  <span class="case">Interdit aux moins de 18 ans</span>
+  <span class="case">Pièce d'identité demandée</span>
+  <span class="case">Dress code</span>
+  <span class="case">Vestiaire payant</span>
+  <span class="case">Gay friendly</span>
+  <span class="case">Entrée gratuite avant minuit</span>
+  <span class="case">Autre : ………………</span>
+</div>
+
+<h2>5 — Musique et ambiance</h2>
+Styles joués (house, techno, latino, rock, 90s…)<div class="ligne"></div>
+DJ ou groupes résidents, particularités du lieu<div class="ligne"></div>
+
+<h2>6 — Soirées régulières et à venir</h2>
+Rendez-vous qui reviennent (ex : un vendredi par mois salsa, karaoke chaque jeudi…)<div class="ligne"></div>
+Prochaines soirées spéciales (date, thème, tarif)<div class="ligne"></div>
+<div class="ligne"></div>
+
+<h2>7 — Qui remplit cette fiche ? (facultatif, pour un remerciement)</h2>
+<div class="deux">
+  <div>Nom / fonction<div class="ligne"></div></div>
+  <div>Date<div class="ligne"></div></div>
+</div>
+
+<footer>
+  <span class="fort">Merci !</span> Votre lieu apparaîtra gratuitement sur l'application, avec sa fiche, ses horaires et son feu tricolore (vert = on peut y entrer et danser).
+  Renvoyez cette fiche ou les réponses à <span class="fort">Lionel</span> — elles seront saisies le jour même.
+</footer>
+</body>
+</html>

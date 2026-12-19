@@ -19,7 +19,7 @@ export default function RootLayout() {
         <meta name="theme-color" content={colors.background} />
         <meta name="color-scheme" content="dark" />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/icone-danseuse-apple.png" />
+        <link rel="apple-touch-icon" href="/icone-grise-apple.png" />
         <style>{`
           a, a:visited { color: ${colors.accent} !important; }
           html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

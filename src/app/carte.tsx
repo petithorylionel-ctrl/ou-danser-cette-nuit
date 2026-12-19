@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore, type ComponentType } from "react";
-import { useRouter, Stack } from "expo-router";
+import { useRouter, Stack, Link } from "expo-router";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
 import { useClubs } from "@/lib/clubs";
@@ -69,6 +69,9 @@ export default function CarteScreen() {
       ) : (
         <>
           <View style={styles.toolbar}>
+            <Link href="/" asChild>
+              <Text style={styles.backBtn}>← Retour</Text>
+            </Link>
             <Text style={styles.toolbarText}>
               {nowLabel} · Kehl : glissez vers l&apos;est · touchez un point pour la fiche
             </Text>
@@ -128,6 +131,17 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     flex: 1,
     lineHeight: 15,
+  },
+  backBtn: {
+    color: colors.text,
+    fontSize: 13,
+    fontWeight: "600",
+    backgroundColor: colors.card,
+    borderRadius: 14,
+    overflow: "hidden",
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    marginRight: spacing.s,
   },
   mapArea: {
     flex: 1,

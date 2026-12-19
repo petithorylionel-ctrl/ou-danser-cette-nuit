@@ -37,14 +37,15 @@ export const strasbourgSeed: SeedClub[] = [
     address: "Presqu'île André-Malraux, 67100 Strasbourg (amarrée près du Barco Latino)",
     latitude: 48.5741,
     longitude: 7.7601,
-    openingHours: "Soirées club : 23h-4h",
-    entryPrice: 7,
-    beerPrice: null,
-    restrictions: ["Entrée payante les soirs de club"],
+    openingHours:
+      "Mar-Mer 15h-23h · Jeu 15h-0h30 · Ven-Sam 15h-3h30 · Lun et Dim fermés (Dim : événements uniquement)",
+    entryPrice: 5,
+    beerPrice: 4.5,
+    restrictions: ["Entrée payante les soirs de club (~5 €)"],
     phone: "",
     website: "https://penichemecanique.com/",
     notes:
-      "Bar-café-terrasse flottant : concerts, stand-up, soirées drag et clubbing dans la cale. Rénovée début 2026",
+      "Péniche Freycinet depuis 2020 : terrasse panoramique, bar-café dès 15h, concerts, stand-up et clubbing dans la cale. Bière maison Météor Rosée 4,50 €. Tram A/D Étoile-Bourse ou C/E Winston Churchill. Déc. : sam 19/12 FREAK MODE (5 DJs, 23h, 5 €). Programme sur penichemecanique.com",
   },
   {
     name: "Le Barberousse",

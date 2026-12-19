@@ -9,7 +9,7 @@ import { join } from "node:path";
 const dist = "dist";
 const links =
   '<link rel="manifest" href="/manifest.json" />' +
-  '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />';
+  '<link rel="apple-touch-icon" href="/icone-danseuse-apple.png" />';
 
 let touched = 0;
 for (const entry of readdirSync(dist, { recursive: true })) {

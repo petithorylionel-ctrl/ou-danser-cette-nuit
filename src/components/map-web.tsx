@@ -84,37 +84,65 @@ function VenueMarker({ club, userCoords, now, onOpen }: {
   const baseName = late ? `🌙 ${club.name}` : club.name;
 
   return (
-    <CircleMarker
-      center={[club.latitude, club.longitude]}
-      radius={7}
-      pathOptions={{
-        color: "#14141e",
-        weight: 2,
-        fillColor: stateColors[state],
-        fillOpacity: 1,
-      }}
-    >
-      <Tooltip direction="right" offset={[10, 0]} opacity={1} permanent>
-        {baseName}
-      </Tooltip>
-      <Popup>
-        <div style={{ minWidth: 190, fontFamily: "Verdana, Geneva, sans-serif" }}>
-          <div style={{ fontWeight: 700, marginBottom: 2 }}>
-            {baseName}{" "}
-            <span style={{ color: stateColors[state] }}>●</span>
-          </div>
-          <div style={popupRow}>{club.address}</div>
-          <div style={popupRow}>{club.openingHours}</div>
-          {prices ? <div style={popupRow}>{prices}</div> : null}
-          {distance ? (
-            <div style={popupRow}>
-              <span style={popupLabel}>distance : </span>
-              {distance}
+    <>
+      {/* Point visible */}
+      <CircleMarker
+        center={[club.latitude, club.longitude]}
+        radius={7}
+        pathOptions={{
+          color: "#14141e",
+          weight: 2,
+          fillColor: stateColors[state],
+          fillOpacity: 1,
+        }}
+      >
+        <Tooltip direction="right" offset={[10, 0]} opacity={1} permanent>
+          <span
+            style={{ pointerEvents: "auto", cursor: "pointer" }}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              onOpen(club.id);
+            }}
+          >
+            {baseName}
+          </span>
+        </Tooltip>
+      </CircleMarker>
+      {/* Zone de touche invisible, large pour le doigt (36 px de large) */}
+      <CircleMarker
+        center={[club.latitude, club.longitude]}
+        radius={18}
+        pathOptions={{ weight: 0, opacity: 0, fillOpacity: 0 }}
+      >
+        <Popup>
+          <div style={{ minWidth: 200, fontFamily: "Verdana, Geneva, sans-serif" }}>
+            <div style={{ fontWeight: 700, marginBottom: 2 }}>
+              {baseName}{" "}
+              <span style={{ color: stateColors[state] }}>●</span>
             </div>
-          ) : null}
-          <div style={{ marginTop: 4 }}>
+            <div style={popupRow}>{club.address}</div>
+            <div style={popupRow}>{club.openingHours}</div>
+            {prices ? <div style={popupRow}>{prices}</div> : null}
+            {distance ? (
+              <div style={popupRow}>
+                <span style={popupLabel}>distance : </span>
+                {distance}
+              </div>
+            ) : null}
             <a
               href={`/club/${club.id}`}
+              style={{
+                display: "block",
+                textAlign: "center",
+                marginTop: 8,
+                padding: "9px 12px",
+                borderRadius: 8,
+                background: "#14141e",
+                color: "#f2f2f7",
+                fontWeight: 700,
+                textDecoration: "none",
+              }}
               onClick={(event) => {
                 event.preventDefault();
                 onOpen(club.id);
@@ -123,9 +151,9 @@ function VenueMarker({ club, userCoords, now, onOpen }: {
               Voir la fiche
             </a>
           </div>
-        </div>
-      </Popup>
-    </CircleMarker>
+        </Popup>
+      </CircleMarker>
+    </>
   );
 }
 

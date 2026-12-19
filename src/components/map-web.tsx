@@ -141,7 +141,7 @@ export default function RealMap({ clubs, userCoords, now, onOpenClub }: {
     <MapContainer
       center={STRASBOURG_CENTER}
       zoom={13}
-      zoomControl={true}
+      zoomControl={false}
       style={{ height: "100%", width: "100%", background: "#14141e" }}
     >
       <TileLayer attribution={ESRI_ATTR} url={ESRI_DARK_BASE} maxZoom={16} />

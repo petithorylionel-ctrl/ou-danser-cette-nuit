@@ -34,9 +34,9 @@ export const strasbourgSeed: SeedClub[] = [
   },
   {
     name: "La Péniche Mécanique",
-    address: "Presqu'île André-Malraux, 67100 Strasbourg",
-    latitude: 48.5798,
-    longitude: 7.7597,
+    address: "Presqu'île André-Malraux, 67100 Strasbourg (amarrée près du Barco Latino)",
+    latitude: 48.5741,
+    longitude: 7.7601,
     openingHours: "Soirées club : 23h-4h",
     entryPrice: 7,
     beerPrice: null,
@@ -484,5 +484,22 @@ export const strasbourgSeedV9: SeedClub[] = [
     website: "https://www.molodoi.net",
     notes:
       "Lieu emblématique autogéré depuis 1994, au cœur du complexe de la Laiterie : concerts rock, punk, metal, dub et soirées électro, théâtre, débats. Bar pas cher, PAF entre 5 et 8 € maximum, soirées ouvertes à toutes et tous sans discrimination. Programme sur molodoi.net",
+  },
+];
+
+export const strasbourgSeedV10: SeedClub[] = [
+  {
+    name: "So Crazy Club",
+    address: "8 passage de Londres, 67000 Strasbourg (quartier Esplanade)",
+    latitude: 48.5772,
+    longitude: 7.7711,
+    openingHours: "Ven-Sam 23h-5h",
+    entryPrice: 10,
+    beerPrice: null,
+    restrictions: [],
+    phone: "06 84 69 79 60",
+    website: "https://www.facebook.com/socrazyclub/",
+    notes:
+      "Discothèque-club du quartier Esplanade (exploité par la SPYL), gay friendly ouvert à toutes et tous : house, tech-house, techno, ambiances 90-2000. PAF variable selon soirées : 5 € avant minuit, 10 € après. À vérifier sur place : la page Facebook annonce une fermeture définitive mais Shotgun et les agendas culturels listent encore des événements récents",
   },
 ];

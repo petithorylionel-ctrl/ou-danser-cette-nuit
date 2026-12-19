@@ -504,3 +504,21 @@ export const strasbourgSeedV10: SeedClub[] = [
       "Discothèque-club du quartier Esplanade (exploité par la SPYL), gay friendly ouvert à toutes et tous : house, tech-house, techno, ambiances 90-2000. PAF variable selon soirées : 5 € avant minuit, 10 € après. À vérifier sur place : la page Facebook annonce une fermeture définitive mais Shotgun et les agendas culturels listent encore des événements récents",
   },
 ];
+
+export const strasbourgSeedV11: SeedClub[] = [
+  {
+    name: "Quai de Scène",
+    address: "5 quai du Général Koenig, 67000 Strasbourg (face à la presqu'île Malraux)",
+    latitude: 48.5753,
+    longitude: 7.7577,
+    openingHours:
+      "Mer 18h-1h30 · autres jours : selon spectacles et soirées (clubbing, salsa, karaoké)",
+    entryPrice: 11,
+    beerPrice: null,
+    restrictions: [],
+    phone: "03 88 25 67 69",
+    website: "https://spectacles.quaidescene.fr/programmation",
+    notes:
+      "Théâtre-salle de spectacles pluridisciplinaire ouvert en janvier 2025 : 3 salles modulables, bar à cocktails et tapas, terrasse de 100 places. La soirée peut devenir dansante : soirées clubbing (~11 €), vendredis salsa gratuits (un vendredi par mois, Son del Quai & DJ Pa'lo'Combia), karaokés gratuits, cabarets drag, Nid du Jazz. Programme sur spectacles.quaidescene.fr. Position à confirmer sur le quai (repère : face à la presqu'île Malraux, tram A/D Étoile-Bourse)",
+  },
+];

@@ -122,8 +122,8 @@ export const strasbourgSeedV2: SeedClub[] = [
   {
     name: "Le Gold Club",
     address: "Königsberger Strasse 16, 77694 Kehl (Allemagne)",
-    latitude: null,
-    longitude: null,
+    latitude: 48.5768,
+    longitude: 7.8123,
     openingHours: "Ven-Sam 23h-5h",
     entryPrice: null,
     beerPrice: null,
@@ -131,7 +131,7 @@ export const strasbourgSeedV2: SeedClub[] = [
     phone: "06 50 59 49 28",
     website: "https://goldclubkehl.com/",
     notes:
-      "L'ex-K3 : la grande boîte fréquentée par les Strasbourgeois, à 15 min en tram D. Navette gratuite aller-retour depuis la place de l'Étoile (départs 23h30, 0h, 0h30 ; retours 4h, 4h30, 5h). Carré VIP sur réservation",
+      "L'ex-K3 : la grande boîte fréquentée par les Strasbourgeois, à 15 min en tram D. Navette gratuite aller-retour depuis la place de l'Étoile (départs 23h30, 0h, 0h30 ; retours 4h, 4h30, 5h). Carré VIP sur réservation. Position : face au McDonald's du n°17, à côté du parking du Lidl (n°22), vers le carrefour Geiger — à confirmer sur place",
   },
   {
     name: "Le K Club",
@@ -434,7 +434,7 @@ export const strasbourgSeedV7: SeedClub[] = [
     phone: "03 88 24 10 10",
     website: "",
     notes:
-      "Bar-club lounge rétro-chic aux tons rouges de la Krutenau, incontournable des clubbers et étudiants (proche de la fac) : house et électro commerciale, DJ sets, fauteuils douillets, entrée gratuite habituellement. Très bondé le samedi",
+      "Bar-club lounge rétro-chic aux tons rouges de la Krutenau, incontournable des clubbers et étudiants (proche de la fac) : house et électro commerciale, DJ sets, fauteuils douillets, entrée gratuite habituellement. Très bondé le samedi. Vestiaire : espace gratuit non surveillé — deux tringles avec cintres, dans la salle avant l'accès aux toilettes, au niveau du bar",
   },
 ];
 
@@ -520,5 +520,24 @@ export const strasbourgSeedV11: SeedClub[] = [
     website: "https://spectacles.quaidescene.fr/programmation",
     notes:
       "Théâtre-salle de spectacles pluridisciplinaire ouvert en janvier 2025 : 3 salles modulables, bar à cocktails et tapas, terrasse de 100 places. La soirée peut devenir dansante : soirées clubbing (~11 €), vendredis salsa gratuits (un vendredi par mois, Son del Quai & DJ Pa'lo'Combia), karaokés gratuits, cabarets drag, Nid du Jazz. Programme sur spectacles.quaidescene.fr. Position à confirmer sur le quai (repère : face à la presqu'île Malraux, tram A/D Étoile-Bourse)",
+  },
+];
+
+export const strasbourgSeedV12: SeedClub[] = [
+  ...strasbourgSeedV11,
+  {
+    name: "K Beach Kehl",
+    address: "Hafenstraße 2, 77694 Kehl (Allemagne)",
+    latitude: 48.575,
+    longitude: 7.804,
+    openingHours:
+      "Bar de plage saisonnier : ouvert l'été, fermé le reste de l'année (saison 2026 terminée, réouverture annoncée pour 2027)",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: ["Ouvert en saison estivale uniquement"],
+    phone: "06 18 25 90 47",
+    website: "https://www.k-beach.com/",
+    notes:
+      "Beach bar sur les quais du Rhin à Kehl, à 200 m au nord-est du pont de l'Europe : sable, palmiers, bassin, beach-volley, transats, cocktails et restauration — ambiance « comme à la plage ». Même équipe que le Gold Club (Noctis GmbH). Panneau sur place : « Season 2026 closed, see you in 2027 »",
   },
 ];

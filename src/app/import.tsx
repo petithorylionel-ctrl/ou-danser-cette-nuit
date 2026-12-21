@@ -14,38 +14,37 @@ import {
 import { parseCsv } from "@/lib/csv";
 import { confirmAction } from "@/lib/confirm";
 import { useClubs } from "@/lib/clubs";
-import {
-  strasbourgSeed,
-  strasbourgSeedV2,
-  strasbourgSeedV3,
-  strasbourgSeedV4,
-  strasbourgSeedV5,
-  strasbourgSeedV6,
-  strasbourgSeedV7,
-  strasbourgSeedV8,
-  strasbourgSeedV9,
-  strasbourgSeedV10,
-  strasbourgSeedV11,
-  strasbourgSeedV12,
-  strasbourgSeedV13,
-  type SeedClub,
-} from "@/data/strasbourg";
+import { strasbourgSeedV14, type SeedClub } from "@/data/strasbourg";
 import { colors, radius, spacing } from "@/lib/theme";
 
+// Centre de référence pour le classement par distance : Place Kléber
+const CENTRE_STRASBOURG: [number, number] = [48.5826, 7.7486];
+
+const estEnAllemagne = (club: SeedClub) => club.address.includes("Allemagne");
+
+const distanceDuCentreKm = (club: SeedClub): number | null => {
+  if (club.latitude === null || club.longitude === null) return null;
+  const dLat = (club.latitude - CENTRE_STRASBOURG[0]) * 111.32;
+  const dLon = (club.longitude - CENTRE_STRASBOURG[1]) * 73.4;
+  return Math.sqrt(dLat * dLat + dLon * dLon);
+};
+
+const tout = strasbourgSeedV14;
+const allemandes = tout.filter(estEnAllemagne);
+const eloignees = tout.filter(
+  (club) =>
+    !estEnAllemagne(club) && (distanceDuCentreKm(club) ?? 0) > 1.5,
+);
+const centre = tout.filter(
+  (club) =>
+    !estEnAllemagne(club) && (distanceDuCentreKm(club) ?? 0) <= 1.5,
+);
+
 const SEED_LOTS: { label: string; seed: SeedClub[] }[] = [
-  { label: "Strasbourg v1", seed: strasbourgSeed },
-  { label: "Strasbourg v2", seed: strasbourgSeedV2 },
-  { label: "Strasbourg v3", seed: strasbourgSeedV3 },
-  { label: "Strasbourg v4", seed: strasbourgSeedV4 },
-  { label: "Strasbourg v5", seed: strasbourgSeedV5 },
-  { label: "Strasbourg v6", seed: strasbourgSeedV6 },
-  { label: "Strasbourg v7", seed: strasbourgSeedV7 },
-  { label: "Strasbourg v8", seed: strasbourgSeedV8 },
-  { label: "Strasbourg v9", seed: strasbourgSeedV9 },
-  { label: "Strasbourg v10", seed: strasbourgSeedV10 },
-  { label: "Strasbourg v11", seed: strasbourgSeedV11 },
-  { label: "Strasbourg v12", seed: strasbourgSeedV12 },
-  { label: "Strasbourg v13", seed: strasbourgSeedV13 },
+  { label: "⭐ Tout (v14)", seed: tout },
+  { label: "🏙️ Strasbourg — centre (à pied)", seed: centre },
+  { label: "🚲 Strasbourg — périphérie", seed: eloignees },
+  { label: "🇩🇪 Kehl & Allemagne", seed: allemandes },
 ];
 
 const EXAMPLE = `nom;adresse;latitude;longitude;horaires;prix_entree;prix_biere;restrictions;telephone;site_web;notes

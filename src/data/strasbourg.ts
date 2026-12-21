@@ -560,3 +560,6 @@ export const strasbourgSeedV13: SeedClub[] = [
       "Salle de danse latino au premier étage (parquet, climatisée) au cœur du centre-ville de Kehl : soirées 50 % salsa / 50 % bachata avec DJ Miguel « El Nene » et DJ Latin Danse (Casa Latina), cours de bachata et salsa pour débutants et intermédiaires. Communauté franco-allemande animée par Club Latino Strasbourg Kehl. Parking gratuit à côté du centre commercial, arrêt tram D Kehl Bahnhof, 15 min à vélo depuis Strasbourg. Repère : en face du centre commercial City Center Kehl — position à confirmer sur place",
   },
 ];
+
+// Liste complète consolidée (36 lieux) — sert au lot « Tout » de l'écran Importer
+export const strasbourgSeedV14: SeedClub[] = [...strasbourgSeedV13];

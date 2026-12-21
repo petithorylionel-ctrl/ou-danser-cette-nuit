@@ -145,7 +145,7 @@ export const strasbourgSeedV2: SeedClub[] = [
     phone: "06 19 69 57 89",
     website: "http://k-clubkehl.com/",
     notes:
-      "Ex-Kiss Club, club généraliste de Kehl-Sundheim : DJ sets, hip-hop, house et soirées à thème, tables VIP sur réservation",
+      "Ex-Kiss Club, club généraliste de Kehl-Sundheim : DJ sets, hip-hop, house et soirées à thème, tables VIP sur réservation. Incendié dans la nuit du 28 au 29 mars 2026 (750 personnes évacuées, enquête en cours) — statut et réouverture à confirmer",
   },
 ];
 
@@ -539,5 +539,24 @@ export const strasbourgSeedV12: SeedClub[] = [
     website: "https://www.k-beach.com/",
     notes:
       "Beach bar sur les quais du Rhin à Kehl, à 200 m au nord-est du pont de l'Europe : sable, palmiers, bassin, beach-volley, transats, cocktails et restauration — ambiance « comme à la plage ». Même équipe que le Gold Club (Noctis GmbH). Panneau sur place : « Season 2026 closed, see you in 2027 »",
+  },
+];
+
+export const strasbourgSeedV13: SeedClub[] = [
+  ...strasbourgSeedV12,
+  {
+    name: "La Cita Kehl",
+    address: "Kinzigstraße 35, 77694 Kehl (Allemagne)",
+    latitude: 48.576,
+    longitude: 7.8115,
+    openingHours:
+      "Sam 21h-3h (soirées salsa-bachata) · Mar-Mer 20h-22h (cours de danse)",
+    entryPrice: null,
+    beerPrice: null,
+    restrictions: [],
+    phone: "06 25 72 69 62",
+    website: "https://www.facebook.com/clublatinostrasbourg/",
+    notes:
+      "Salle de danse latino au premier étage (parquet, climatisée) au cœur du centre-ville de Kehl : soirées 50 % salsa / 50 % bachata avec DJ Miguel « El Nene » et DJ Latin Danse (Casa Latina), cours de bachata et salsa pour débutants et intermédiaires. Communauté franco-allemande animée par Club Latino Strasbourg Kehl. Parking gratuit à côté du centre commercial, arrêt tram D Kehl Bahnhof, 15 min à vélo depuis Strasbourg. Repère : en face du centre commercial City Center Kehl — position à confirmer sur place",
   },
 ];

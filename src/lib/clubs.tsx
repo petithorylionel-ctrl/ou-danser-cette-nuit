@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
+import { strasbourgSeedV14 } from "@/data/strasbourg";
 import { loadClubs, saveClubs } from "@/lib/storage";
 import type { Club } from "@/types";
 
@@ -23,11 +24,41 @@ export function ClubsProvider({ children }: { children: React.ReactNode }) {
   const clubsRef = useRef<Club[]>([]);
 
   useEffect(() => {
-    loadClubs().then((loaded) => {
-      clubsRef.current = loaded;
-      setClubs(loaded);
-      setLoading(false);
-    });
+    let cancelled = false;
+    const run = async () => {
+      const loaded = await loadClubs();
+      // Chargement automatique : les lieux manquants de la liste de référence
+      // sont ajoutés au démarrage ; les ajouts manuels sont conservés.
+      const normalize = (value: string) => value.trim().toLocaleLowerCase();
+      const present = new Set(loaded.map((club) => normalize(club.name)));
+      const manquants = strasbourgSeedV14.filter(
+        (seed) => !present.has(normalize(seed.name)),
+      );
+      let liste = loaded;
+      if (manquants.length > 0) {
+        const now = Date.now();
+        const ajoutes: Club[] = manquants.map((seed, index) => ({
+          ...seed,
+          id: `${now.toString(36)}-${index.toString(36)}-${Math.random().toString(36).slice(2, 9)}`,
+          updatedAt: now,
+        }));
+        liste = [...loaded, ...ajoutes];
+        try {
+          await saveClubs(liste);
+        } catch {
+          // stockage indisponible : la liste reste en mémoire pour cette session
+        }
+      }
+      if (!cancelled) {
+        clubsRef.current = liste;
+        setClubs(liste);
+        setLoading(false);
+      }
+    };
+    void run();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const persist = useCallback((next: Club[]) => {

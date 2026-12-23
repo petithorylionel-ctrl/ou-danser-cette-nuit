@@ -77,6 +77,7 @@ export const strasbourgSeed: SeedClub[] = [
 ];
 
 export const strasbourgSeedV2: SeedClub[] = [
+  ...strasbourgSeed,
   {
     name: "Le Live Club",
     address: "1 rue du Miroir, 67000 Strasbourg",
@@ -150,6 +151,7 @@ export const strasbourgSeedV2: SeedClub[] = [
 ];
 
 export const strasbourgSeedV3: SeedClub[] = [
+  ...strasbourgSeedV2,
   {
     name: "Le KALT",
     address: "1 rue La Fayette, 67100 Strasbourg",
@@ -238,6 +240,7 @@ export const strasbourgSeedV3: SeedClub[] = [
 ];
 
 export const strasbourgSeedV4: SeedClub[] = [
+  ...strasbourgSeedV3,
   {
     name: "La Réserve 1862",
     address: "25 rue des Tonneliers, 67000 Strasbourg",
@@ -274,6 +277,7 @@ export const strasbourgSeedV4: SeedClub[] = [
 ];
 
 export const strasbourgSeedV5: SeedClub[] = [
+  ...strasbourgSeedV4,
   {
     name: "La Grenze",
     address: "23 rue Georges Wodli, 67000 Strasbourg",
@@ -336,6 +340,7 @@ export const strasbourgSeedV5: SeedClub[] = [
 ];
 
 export const strasbourgSeedV6: SeedClub[] = [
+  ...strasbourgSeedV5,
   {
     name: "Le R Club",
     address: "24 Place des Halles, 67000 Strasbourg",
@@ -373,6 +378,7 @@ export const strasbourgSeedV6: SeedClub[] = [
 ];
 
 export const strasbourgSeedV7: SeedClub[] = [
+  ...strasbourgSeedV6,
   {
     name: "Le Hoop",
     address: "7 rue de l'Arc-en-Ciel, 67000 Strasbourg",
@@ -439,6 +445,7 @@ export const strasbourgSeedV7: SeedClub[] = [
 ];
 
 export const strasbourgSeedV8: SeedClub[] = [
+  ...strasbourgSeedV7,
   {
     name: "Le Blue Moon",
     address: "24 rue des Poules, 67000 Strasbourg",
@@ -471,6 +478,7 @@ export const strasbourgSeedV8: SeedClub[] = [
 ];
 
 export const strasbourgSeedV9: SeedClub[] = [
+  ...strasbourgSeedV8,
   {
     name: "Le Molodoï",
     address: "19 rue du Ban de la Roche, 67000 Strasbourg",
@@ -489,6 +497,7 @@ export const strasbourgSeedV9: SeedClub[] = [
 ];
 
 export const strasbourgSeedV10: SeedClub[] = [
+  ...strasbourgSeedV9,
   {
     name: "So Crazy Club",
     address: "8 passage de Londres, 67000 Strasbourg (quartier Esplanade)",
@@ -506,6 +515,7 @@ export const strasbourgSeedV10: SeedClub[] = [
 ];
 
 export const strasbourgSeedV11: SeedClub[] = [
+  ...strasbourgSeedV10,
   {
     name: "Quai de Scène",
     address: "5 quai du Général Koenig, 67000 Strasbourg (face à la presqu'île Malraux)",
@@ -561,5 +571,5 @@ export const strasbourgSeedV13: SeedClub[] = [
   },
 ];
 
-// Liste complète consolidée (36 lieux) — sert au lot « Tout » de l'écran Importer
+// Liste complète consolidée (35 lieux) — sert au lot « Tout » et au chargement automatique
 export const strasbourgSeedV14: SeedClub[] = [...strasbourgSeedV13];

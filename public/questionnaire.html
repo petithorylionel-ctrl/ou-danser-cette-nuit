@@ -15,15 +15,15 @@
     font-size: 10pt;
     line-height: 1.2;
   }
-  header { display: flex; align-items: center; gap: 10px; border-bottom: 3px solid #e94560; padding-bottom: 5px; margin-bottom: 6px; }
+  header { display: flex; align-items: center; gap: 10px; border-bottom: 3px solid #e94560; padding-bottom: 5px; margin-bottom: 4px; }
   header img { width: 40px; height: 40px; border-radius: 9px; }
   h1 { font-size: 15pt; margin: 0; }
   .sous { color: #555; font-size: 8.5pt; margin-top: 2px; }
-  h2 { font-size: 10pt; margin: 6px 0 2px; padding: 2px 8px; background: #14141e; color: #fff; border-radius: 4px; }
-  .ligne { border-bottom: 1px solid #999; height: 14px; margin: 1px 0 4px; }
+  h2 { font-size: 10pt; margin: 4px 0 2px; padding: 2px 8px; background: #14141e; color: #fff; border-radius: 4px; }
+  .ligne { border-bottom: 1px solid #999; height: 13px; margin: 1px 0 3px; }
   .deux { display: flex; gap: 14px; }
   .deux > div { flex: 1; }
-  .cases { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 2px 0 5px; }
+  .cases { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 2px 0 4px; }
   .case { white-space: nowrap; }
   .case::before { content: "\2610\00a0"; font-size: 10.5pt; }
   table { width: 100%; border-collapse: collapse; margin: 2px 0 4px; font-size: 9pt; }
@@ -32,7 +32,11 @@
   td.j { width: 74px; font-weight: 700; }
   td.b { width: 130px; }
   .petit { color: #555; font-size: 8pt; margin-top: 1px; }
-  footer { margin-top: 6px; border-top: 3px solid #e94560; padding-top: 4px; font-size: 8.5pt; color: #444; }
+  footer { display: flex; align-items: center; gap: 10px; margin-top: 4px; border-top: 3px solid #e94560; padding-top: 3px; font-size: 8.5pt; color: #444; }
+  .footer-txt { flex: 1; }
+  .qr { flex: 0 0 auto; text-align: center; }
+  .qr img { width: 70px; height: 70px; display: block; }
+  .qr span { font-size: 7.5pt; color: #555; }
   .fort { font-weight: 700; }
   .mail { color: #111; text-decoration: none; font-weight: 700; }
   @media print { body { padding: 0; } }
@@ -114,8 +118,14 @@ Prochaines soirées spéciales (date, thème, tarif)<div class="ligne"></div>
 </div>
 
 <footer>
-  <span class="fort">Merci !</span> Votre lieu apparaîtra gratuitement sur l'application, avec sa fiche, ses horaires et son feu tricolore (vert = on peut y entrer et danser).
-  Renvoyez cette fiche ou les réponses à <span class="fort">Lionel</span> — <a class="mail" href="mailto:oudansercettenuit@gmail.com">oudansercettenuit@gmail.com</a> — elles seront saisies le jour même.
+  <div class="footer-txt">
+    <span class="fort">Merci !</span> Votre lieu apparaîtra gratuitement sur l'application, avec sa fiche, ses horaires et son feu tricolore (vert = on peut y entrer et danser).
+    Renvoyez cette fiche ou les réponses à <span class="fort">Lionel</span> — <a class="mail" href="mailto:oudansercettenuit@gmail.com">oudansercettenuit@gmail.com</a> — elles seront saisies le jour même.
+  </div>
+  <div class="qr">
+    <img src="/qr-appli.png" alt="QR code : ouvrir l'application" />
+    <span>L'appli en un scan</span>
+  </div>
 </footer>
 </body>
 </html>

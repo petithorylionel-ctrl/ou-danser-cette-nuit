@@ -9,7 +9,14 @@ import { join } from "node:path";
 const dist = "dist";
 const links =
   '<link rel="manifest" href="/manifest.json" />' +
-  '<link rel="apple-touch-icon" href="/icone-grise-apple.png" />';
+  '<link rel="apple-touch-icon" href="/icone-grise-apple.png" />' +
+  '<meta name="description" content="Où danser cette nuit à Strasbourg et Kehl ? Liste et carte des lieux qui dansent : horaires, prix d\'entrée, prix de la bière, vestiaire, feu tricolore (vert = on peut y entrer et danser)." />' +
+  '<meta property="og:title" content="Où danser cette nuit ?" />' +
+  '<meta property="og:description" content="L\'application des nuits de Strasbourg et de Kehl : horaires, prix, vestiaire et feu tricolore des lieux qui dansent." />' +
+  '<meta property="og:type" content="website" />' +
+  '<meta property="og:url" content="https://ou-danser-cette-nuit.vercel.app/" />' +
+  '<meta property="og:image" content="https://ou-danser-cette-nuit.vercel.app/icone-grise-512.png" />' +
+  '<meta property="og:locale" content="fr_FR" />';
 
 let touched = 0;
 for (const entry of readdirSync(dist, { recursive: true })) {

@@ -335,7 +335,7 @@ export const strasbourgSeedV5: SeedClub[] = [
     website: "https://rafiot.net/",
     notes:
       "Péniche bar-restaurant-club amarrée sur l'Ill : tapas, terrasses sur les ponts, live et DJ sets le week-end dans la partie club. Soirées étudiantes les mercredis et jeudis. Bière 4,50€ servie en gobelet, vestiaire 2€, entrée gratuite le vendredi. Avis de soirée : musique house sans finesse. De l'after-dîner à la danse, au fil de l'eau",
-    events: "Soirées étudiantes les mercredis et jeudis · Le Rafiot Club (house / DJ sets) du jeudi au samedi dès 22h",
+    events: "Sam 26/12 : Tal Stef & DJ Link, soirée house — entrée gratuite à partir de 23h · Soirées étudiantes les mercredis et jeudis · Le Rafiot Club (house / DJ sets) du jeudi au samedi dès 22h",
   },
 ];
 

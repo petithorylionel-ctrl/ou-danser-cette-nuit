@@ -30,7 +30,9 @@ export const strasbourgSeed: SeedClub[] = [
     phone: "03 88 75 94 46",
     website: "",
     notes:
-      "Café culturel et bar de la Krutenau. Programme les soirées « Les Mutants ont des oreilles » — prochaine : samedi 12/12",
+      "Café culturel et bar de la Krutenau. Programme les soirées « Les Mutants ont des oreilles », le premier samedi du mois",
+    events:
+      "Les Mutants ont des Oreilles — samedis 2/1, 6/2 et 6/3/2027 (premier samedi du mois)",
   },
   {
     name: "La Péniche Mécanique",
